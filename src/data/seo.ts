@@ -7,7 +7,7 @@ export const jsonLd = JSON.stringify({
   "@type": "Person",
   name: author,
   url: siteUrl,
-  jobTitle: "Full Stack Developer",
+  jobTitle: "Frontend Developer",
   worksFor: { "@type": "Organization", name: "Freelance" },
   address: {
     "@type": "PostalAddress",
@@ -17,7 +17,7 @@ export const jsonLd = JSON.stringify({
   },
   email: "cesarjaramillormz@gmail.com",
   sameAs: [
-    "https://github.com/ngMigthy-astro",
+    "https://github.com/Migthy-0",
     "https://www.linkedin.com/in/cesar-jaramillo/",
     "https://twitter.com/C_jaramz",
   ],

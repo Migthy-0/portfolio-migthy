@@ -4,15 +4,15 @@
 
 export const personalInfo = {
   name: "Cesar Alejandro Jaramillo Ramirez",
-  role: "Full Stack Web Developer",
+  role: "Frontend Developer",
   location: "Irapuato, Guanajuato, México",
   email: "cesarjaramillormz@gmail.com",
-  github: "https://github.com/ngMigthy-astro",
+  github: "https://github.com/Migthy-0",
   linkedin: "https://www.linkedin.com/in/c-jaramillo-dev",
   twitter: "https://twitter.com/C_jaramz",
   cv: "/cv-es.pdf",
-  bio: `Soy un Full Stack Developer especializado en crear sistemas web robustos y modernos para el sector público. Me apasiona el código limpio, la arquitectura modular y dominar tecnologías como Angular, Astro y Laravel para resolver problemas complejos de manera eficiente.`,
-  shortBio: `Transformo ideas en sistemas web funcionales, escalables y con buena experiencia de usuario. Especializado en el sector público con enfoque en código limpio y arquitectura sólida.`,
+  bio: `Soy un Frontend Developer con 3+ años de experiencia creando sistemas web para el sector público y productos propios en vivo. Trabajo con Angular, Astro y TypeScript, y construyo con Harness Engineering: harnesses, skills y loops de agentes que me permiten llegar más lejos — de juegos multijugador a herramientas de terminal en Go. Me apasiona el código limpio, la arquitectura modular y aprender en público.`,
+  shortBio: `Frontend Developer que construye sistemas para el sector público y productos propios en vivo con Harness Engineering. Código limpio, arquitectura sólida y aprendizaje en público.`,
 };
 
 export const navLinks = [
@@ -33,17 +33,17 @@ export const contactServices = [
 ];
 
 export const typingWords = [
-  "Full Stack Developer",
+  "Frontend Developer",
   "Frontend Engineer",
   "UI/UX Enthusiast",
   "Open Source Lover",
 ];
 
 export const aboutStats = [
-  { label: "Años de experiencia", value: "2+" },
-  { label: "Proyectos completados", value: "10+" },
-  { label: "Clientes satisfechos", value: "200+" },
-  { label: "Tecnologías dominadas", value: "5+" },
+  { label: "Años como dev", value: "3+" },
+  { label: "Proyectos completados", value: "14+" },
+  { label: "Años en TI", value: "5+" },
+  { label: "Tecnologías principales", value: "8+" },
 ];
 
 export const experiences = [
@@ -86,6 +86,51 @@ export const experiences = [
 ];
 
 export const projects = [
+  {
+    title: "Migthy Games",
+    description:
+      "Plataforma de juegos de fiesta multijugador en vivo: Impostor, Subasta y Basta con salas en tiempo real, catálogo generado con Gemini y sincronización entre jugadores.",
+    tags: ["Astro", "TypeScript", "Supabase", "Gemini AI", "Tailwind CSS"],
+    github: "https://github.com/Migthy-0/impostor",
+    demo: "https://play.migthy.dev",
+    image: "/projects/migthy-games.jpg",
+  },
+  {
+    title: "ports — TUI de puertos en Go",
+    description:
+      "TUI en Go para ver qué puertos están escuchando, agruparlos por proyecto, terminar procesos o contenedores y lanzar proyectos en el puerto elegido. Binarios para Linux y Windows, i18n ES/EN y suite de tests.",
+    tags: ["Go", "TUI", "CLI", "Linux/Windows"],
+    github: "https://github.com/Migthy-0/ports",
+    demo: "",
+    image: "/projects/ports.jpg",
+  },
+  {
+    title: "dev-TUI — Manager de Editores",
+    description:
+      "TUI y CLI en Python para mantener al día Antigravity IDE y VS Code en Fedora: compara la versión instalada contra la última release, actualiza o reinstala desde el tarball oficial, muestra las notas de cada release y lanza el editor; la pestaña de VS Code consulta su repositorio y actualiza con dnf5.",
+    tags: ["Python", "TUI", "CLI", "Fedora", "dnf5"],
+    github: "",
+    demo: "",
+    image: "/projects/dev-tui.jpg",
+  },
+  {
+    title: "Sitcom Widget para Pixel",
+    description:
+      "Widget nativo de pantalla de inicio para Pixel con Material You que reproduce risas de sitcom al tocarlo. APK construido automáticamente con GitHub Actions.",
+    tags: ["Kotlin", "Android", "Material You", "GitHub Actions"],
+    github: "https://github.com/Migthy-0/pixel-sitcom-widget",
+    demo: "",
+    image: "/projects/pixel-widget.jpg",
+  },
+  {
+    title: "Autenticación con Reconocimiento Facial — Finanzas",
+    description:
+      "Plataforma de autenticación para instituciones públicas sobre AWS: inicio de sesión con reconocimiento facial, validación de identidad mediante OCR de INE y gestión segura de accesos.",
+    tags: ["AWS", "Reconocimiento facial", "OCR"],
+    github: "",
+    demo: "",
+    image: "/projects/aws-auth.svg",
+  },
   {
     title: "Generador de Códigos QR",
     description:
@@ -166,6 +211,16 @@ export const skills = [
       { name: "Firebase (OAuth)", level: 80 },
       { name: "Google Analytics", level: 75 },
       { name: "Scrum / Kanban", level: 85 },
+      { name: "Harness Engineering (agentes, skills, loops)", level: 80 },
+    ],
+  },
+  {
+    category: "Explorando",
+    icon: "Compass",
+    items: [
+      { name: "Go", level: 40 },
+      { name: "Kotlin", level: 35 },
+      { name: "Supabase", level: 45 },
     ],
   },
 ];
