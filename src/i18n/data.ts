@@ -19,10 +19,10 @@ const enData = {
   personalInfo: {
     ...baseInfo,
     cv: "/cv-en.pdf",
-    role: "Full Stack Web Developer",
-    bio: "I'm a Full Stack Developer specialized in building robust, modern web systems for the public sector. I'm passionate about clean code, modular architecture, and mastering technologies like Angular, Astro, and Laravel to solve complex problems efficiently.",
+    role: "Frontend Developer",
+    bio: "I'm a Frontend Developer with 3+ years of experience building web systems for the public sector and my own live products. I work with Angular, Astro and TypeScript, and I build with Harness Engineering: harnesses, skills and agent loops that let me go further — from multiplayer games to terminal tools in Go. I'm passionate about clean code, modular architecture and learning in public.",
     shortBio:
-      "I turn ideas into functional, scalable web systems with great user experience. Specialized in the public sector with a focus on clean code and solid architecture.",
+      "Frontend Developer who builds systems for the public sector and my own live products with Harness Engineering. Clean code, solid architecture and learning in public.",
   },
   navLinks: [
     { name: "Home", href: "#intro" },
@@ -40,16 +40,16 @@ const enData = {
     "Job opportunities",
   ],
   typingWords: [
-    "Full Stack Developer",
+    "Frontend Developer",
     "Frontend Engineer",
     "UI/UX Enthusiast",
     "Open Source Lover",
   ],
   aboutStats: [
-    { label: "Years of experience", value: "2+" },
-    { label: "Completed projects", value: "10+" },
-    { label: "Satisfied clients", value: "200+" },
-    { label: "Mastered technologies", value: "5+" },
+    { label: "Years as dev", value: "3+" },
+    { label: "Projects completed", value: "14+" },
+    { label: "Years in IT", value: "5+" },
+    { label: "Main technologies", value: "8+" },
   ],
   experiences: [
     {
@@ -90,6 +90,51 @@ const enData = {
     },
   ],
   projects: [
+    {
+      title: "Migthy Games",
+      description:
+        "Live multiplayer party-game platform: Impostor, Auction and Basta with real-time rooms, a Gemini-generated catalog and player-to-player synchronization.",
+      tags: ["Astro", "TypeScript", "Supabase", "Gemini AI", "Tailwind CSS"],
+      github: "",
+      demo: "https://play.migthy.dev",
+      image: "/projects/migthy-games.jpg",
+    },
+    {
+      title: "ports — Go port TUI",
+      description:
+        "Go TUI to see which ports are listening, group them by project, kill processes or containers, and launch projects on the chosen port. Linux and Windows binaries, ES/EN i18n and a test suite.",
+      tags: ["Go", "TUI", "CLI", "Linux/Windows"],
+      github: "https://github.com/Migthy-0/ports",
+      demo: "",
+      image: "/projects/ports.svg",
+    },
+    {
+      title: "Vehicle Assignment System",
+      description:
+        "Vehicle assignment system for public institutions: agencies, areas, employees and assignments with roles and permissions, authentication and full Spanish localization.",
+      tags: ["Laravel 11", "Livewire", "Jetstream", "MySQL", "Tailwind CSS"],
+      github: "https://github.com/Migthy-0/vehicles",
+      demo: "",
+      image: "/projects/vehicles.svg",
+    },
+    {
+      title: "Pixel Sitcom Widget",
+      description:
+        "Native Pixel home-screen widget with Material You that plays sitcom laugh tracks when tapped. APK built automatically with GitHub Actions.",
+      tags: ["Kotlin", "Android", "Material You", "GitHub Actions"],
+      github: "https://github.com/Migthy-0/pixel-sitcom-widget",
+      demo: "",
+      image: "/projects/pixel-widget.svg",
+    },
+    {
+      title: "Facial Recognition Authentication — Finanzas",
+      description:
+        "Authentication platform for public institutions on AWS: facial-recognition sign-in, identity verification through INE OCR and secure access management.",
+      tags: ["AWS", "Facial recognition", "OCR"],
+      github: "",
+      demo: "",
+      image: "/projects/aws-auth.svg",
+    },
     {
       title: "QR Code Generator",
       description:
@@ -169,6 +214,16 @@ const enData = {
         { name: "Firebase (OAuth)", level: 80 },
         { name: "Google Analytics", level: 75 },
         { name: "Scrum / Kanban", level: 85 },
+        { name: "Harness Engineering (agents, skills, loops)", level: 80 },
+      ],
+    },
+    {
+      category: "Exploring",
+      icon: "Compass",
+      items: [
+        { name: "Go", level: 40 },
+        { name: "Kotlin", level: 35 },
+        { name: "Supabase", level: 45 },
       ],
     },
   ],
