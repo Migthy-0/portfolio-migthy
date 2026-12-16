@@ -1,5 +1,5 @@
 ---
-import { Palette, Cpu, Wrench } from "@lucide/astro";
+import { Compass, Palette, Cpu, Wrench } from "@lucide/astro";
 import { useTranslations, useData } from "../i18n/utils";
 
 const t = useTranslations(Astro.currentLocale);
@@ -38,6 +38,7 @@ const { skills } = useData(Astro.currentLocale);
               {group.icon === 'Palette' && <Palette class="w-6 h-6" style="color: var(--color-accent)" />}
               {group.icon === 'Cpu' && <Cpu class="w-6 h-6" style="color: var(--color-accent)" />}
               {group.icon === 'Wrench' && <Wrench class="w-6 h-6" style="color: var(--color-accent)" />}
+              {group.icon === 'Compass' && <Compass class="w-6 h-6" style="color: var(--color-accent)" />}
               <h3 class="font-semibold text-lg">{group.category}</h3>
             </div>
 
