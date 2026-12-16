@@ -4,15 +4,15 @@ import { ExternalLink } from "@lucide/astro";
 import { useTranslations, useData } from "../i18n/utils";
 
 import awsAuth from "../assets/projects/aws-auth.svg";
+import devTui from "../assets/projects/dev-tui.jpg";
 import generadorQr from "../assets/projects/generador-qr.jpg";
 import holidayinnDashboard from "../assets/projects/holidayinn-dashboard.jpg";
 import holidayinnUsuarios from "../assets/projects/holidayinn-usuarios.jpg";
 import migthyGames from "../assets/projects/migthy-games.jpg";
-import pixelWidget from "../assets/projects/pixel-widget.svg";
+import pixelWidget from "../assets/projects/pixel-widget.jpg";
 import portalFinanzas from "../assets/projects/portal-finanzas.jpg";
-import ports from "../assets/projects/ports.svg";
+import ports from "../assets/projects/ports.jpg";
 import simpsonsApi from "../assets/projects/simpsons-api.jpg";
-import vehicles from "../assets/projects/vehicles.svg";
 
 import type { ImageMetadata } from "astro";
 
@@ -21,15 +21,15 @@ const { projects } = useData(Astro.currentLocale);
 
 const imageMap: Record<string, ImageMetadata> = {
   "/projects/aws-auth.svg": awsAuth,
+  "/projects/dev-tui.jpg": devTui,
   "/projects/generador-qr.jpg": generadorQr,
   "/projects/migthy-games.jpg": migthyGames,
-  "/projects/pixel-widget.svg": pixelWidget,
-  "/projects/ports.svg": ports,
+  "/projects/pixel-widget.jpg": pixelWidget,
+  "/projects/ports.jpg": ports,
   "/projects/holidayinn-dashboard.jpg": holidayinnDashboard,
   "/projects/holidayinn-usuarios.jpg": holidayinnUsuarios,
   "/projects/portal-finanzas.jpg": portalFinanzas,
   "/projects/simpsons-api.jpg": simpsonsApi,
-  "/projects/vehicles.svg": vehicles,
 };
 ---
 

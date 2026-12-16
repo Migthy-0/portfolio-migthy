@@ -91,7 +91,7 @@ export const projects = [
     description:
       "Plataforma de juegos de fiesta multijugador en vivo: Impostor, Subasta y Basta con salas en tiempo real, catálogo generado con Gemini y sincronización entre jugadores.",
     tags: ["Astro", "TypeScript", "Supabase", "Gemini AI", "Tailwind CSS"],
-    github: "",
+    github: "https://github.com/Migthy-0/impostor",
     demo: "https://play.migthy.dev",
     image: "/projects/migthy-games.jpg",
   },
@@ -102,16 +102,16 @@ export const projects = [
     tags: ["Go", "TUI", "CLI", "Linux/Windows"],
     github: "https://github.com/Migthy-0/ports",
     demo: "",
-    image: "/projects/ports.svg",
+    image: "/projects/ports.jpg",
   },
   {
-    title: "Sistema de Asignación de Vehículos",
+    title: "dev-TUI — Manager de Editores",
     description:
-      "Sistema de asignación de vehículos para instituciones públicas: agencias, áreas, empleados y asignaciones con roles y permisos, autenticación y localización completa al español.",
-    tags: ["Laravel 11", "Livewire", "Jetstream", "MySQL", "Tailwind CSS"],
-    github: "https://github.com/Migthy-0/vehicles",
+      "TUI y CLI en Python para mantener al día Antigravity IDE y VS Code en Fedora: compara la versión instalada contra la última release, actualiza o reinstala desde el tarball oficial, muestra las notas de cada release y lanza el editor; la pestaña de VS Code consulta su repositorio y actualiza con dnf5.",
+    tags: ["Python", "TUI", "CLI", "Fedora", "dnf5"],
+    github: "",
     demo: "",
-    image: "/projects/vehicles.svg",
+    image: "/projects/dev-tui.jpg",
   },
   {
     title: "Sitcom Widget para Pixel",
@@ -120,7 +120,7 @@ export const projects = [
     tags: ["Kotlin", "Android", "Material You", "GitHub Actions"],
     github: "https://github.com/Migthy-0/pixel-sitcom-widget",
     demo: "",
-    image: "/projects/pixel-widget.svg",
+    image: "/projects/pixel-widget.jpg",
   },
   {
     title: "Autenticación con Reconocimiento Facial — Finanzas",

@@ -95,7 +95,7 @@ const enData = {
       description:
         "Live multiplayer party-game platform: Impostor, Auction and Basta with real-time rooms, a Gemini-generated catalog and player-to-player synchronization.",
       tags: ["Astro", "TypeScript", "Supabase", "Gemini AI", "Tailwind CSS"],
-      github: "",
+      github: "https://github.com/Migthy-0/impostor",
       demo: "https://play.migthy.dev",
       image: "/projects/migthy-games.jpg",
     },
@@ -106,16 +106,16 @@ const enData = {
       tags: ["Go", "TUI", "CLI", "Linux/Windows"],
       github: "https://github.com/Migthy-0/ports",
       demo: "",
-      image: "/projects/ports.svg",
+      image: "/projects/ports.jpg",
     },
     {
-      title: "Vehicle Assignment System",
+      title: "dev-TUI — Editor Manager",
       description:
-        "Vehicle assignment system for public institutions: agencies, areas, employees and assignments with roles and permissions, authentication and full Spanish localization.",
-      tags: ["Laravel 11", "Livewire", "Jetstream", "MySQL", "Tailwind CSS"],
-      github: "https://github.com/Migthy-0/vehicles",
+        "Python TUI and CLI that keeps Antigravity IDE and VS Code up to date on Fedora: compares the installed version against the latest release, updates or reinstalls from the official tarball, shows each release's notes and launches the editor; the VS Code tab queries its repository and updates via dnf5.",
+      tags: ["Python", "TUI", "CLI", "Fedora", "dnf5"],
+      github: "",
       demo: "",
-      image: "/projects/vehicles.svg",
+      image: "/projects/dev-tui.jpg",
     },
     {
       title: "Pixel Sitcom Widget",
@@ -124,7 +124,7 @@ const enData = {
       tags: ["Kotlin", "Android", "Material You", "GitHub Actions"],
       github: "https://github.com/Migthy-0/pixel-sitcom-widget",
       demo: "",
-      image: "/projects/pixel-widget.svg",
+      image: "/projects/pixel-widget.jpg",
     },
     {
       title: "Facial Recognition Authentication — Finanzas",
