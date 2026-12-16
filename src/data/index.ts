@@ -10,7 +10,7 @@ export const personalInfo = {
   github: "https://github.com/ngMigthy-astro",
   linkedin: "https://www.linkedin.com/in/c-jaramillo-dev",
   twitter: "https://twitter.com/C_jaramz",
-  cv: "/cv.pdf",
+  cv: "/cv-es.pdf",
   bio: `Soy un Full Stack Developer especializado en crear sistemas web robustos y modernos para el sector público. Me apasiona el código limpio, la arquitectura modular y dominar tecnologías como Angular, Astro y Laravel para resolver problemas complejos de manera eficiente.`,
   shortBio: `Transformo ideas en sistemas web funcionales, escalables y con buena experiencia de usuario. Especializado en el sector público con enfoque en código limpio y arquitectura sólida.`,
 };

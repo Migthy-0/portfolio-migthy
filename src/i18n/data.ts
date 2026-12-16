@@ -18,6 +18,7 @@ import type { Lang } from "./ui";
 const enData = {
   personalInfo: {
     ...baseInfo,
+    cv: "/cv-en.pdf",
     role: "Full Stack Web Developer",
     bio: "I'm a Full Stack Developer specialized in building robust, modern web systems for the public sector. I'm passionate about clean code, modular architecture, and mastering technologies like Angular, Astro, and Laravel to solve complex problems efficiently.",
     shortBio:
