@@ -1,4 +1,4 @@
-export const siteUrl = "https://ngmigthy.netlify.app";
+export const siteUrl = "https://migthy.dev";
 export const ogImage = `${siteUrl}/images/og-image.jpg`;
 export const author = "Cesar Alejandro Jaramillo Ramirez";
 

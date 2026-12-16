@@ -2,7 +2,7 @@
 
 Portfolio personal desarrollado con **Astro** y **Tailwind CSS v4**. Incluye animaciones, sección de proyectos con imágenes reales, experiencia, habilidades, formulario de contacto y SEO completo.
 
-🌐 **Demo en vivo:** [ngmigthy.netlify.app](https://ngmigthy.netlify.app)
+🌐 **Demo en vivo:** [migthy.dev](https://migthy.dev)
 
 ---
 
@@ -91,7 +91,7 @@ Todos los datos (nombre, bio, proyectos, experiencia, habilidades, etc.) están 
 
 ## 📬 Contacto
 
-- 🌐 [ngmigthy.netlify.app](https://ngmigthy.netlify.app)
+- 🌐 [migthy.dev](https://migthy.dev)
 - 💼 [LinkedIn](https://www.linkedin.com/in/c-jaramillo-dev/)
 - 🐙 [GitHub](https://github.com/ngMigthy-astro)
 
