@@ -93,7 +93,7 @@ Todos los datos (nombre, bio, proyectos, experiencia, habilidades, etc.) están 
 
 - 🌐 [migthy.dev](https://migthy.dev)
 - 💼 [LinkedIn](https://www.linkedin.com/in/c-jaramillo-dev/)
-- 🐙 [GitHub](https://github.com/ngMigthy-astro)
+- 🐙 [GitHub](https://github.com/Migthy-0)
 
 ---
 
