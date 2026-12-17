@@ -1,103 +1,163 @@
 ---
-import { Compass, Palette, Cpu, Wrench } from "@lucide/astro";
 import { useTranslations, useData } from "../i18n/utils";
 
 const t = useTranslations(Astro.currentLocale);
+const s = t.shell;
 const { skills } = useData(Astro.currentLocale);
+
+const BAR_CELLS = 10;
+
+// TOML-table style pane file name, derived from the real category name.
+const slug = (category: string) =>
+  category
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// "Explorando" panes (active learning, not daily production) are derived from
+// the data itself: every item below production comfort (<60). Core categories
+// bottom out at 75, so the threshold is locale-independent.
+const isExplorando = (group: { items: { level: number }[] }) =>
+  group.items.every((sk) => sk.level < 60);
 ---
 
-<section id="skills" class="relative">
-  <div
-    class="absolute inset-0 opacity-[0.03] pointer-events-none"
-    style="background: radial-gradient(ellipse at 20% 50%, var(--color-accent) 0%, transparent 60%)"
-  >
-  </div>
-
-  <div class="section-container relative">
-    <!-- Section header -->
-    <div class="reveal mb-16">
-      <p class="text-sm font-mono mb-2" style="color: var(--color-accent)">
-        {t.skills.tag}
-      </p>
-      <h2 class="section-title">{t.skills.title}</h2>
-      <p class="section-subtitle">
-        {t.skills.subtitle}
-      </p>
+<section id="skills" class="relative" tabindex="-1" aria-labelledby="skills-h">
+  <div class="section-container">
+    <!-- Section prompt header (shell contract) -->
+    <div class="section-cmd reveal">
+      <span class="dollar" aria-hidden="true">$</span>
+      <h2 id="skills-h">{s.prompts.skills}</h2>
     </div>
+    <p class="section-note">{s.pane.skillsNote}</p>
 
-    <!-- Skills grid -->
-    <div class="grid md:grid-cols-3 gap-6">
+    <div class="skills-grid">
       {
-        skills.map((group, i) => (
-          <div
-            class="reveal card"
-            style={`animation-delay: ${i * 0.15}s`}
-          >
-            <!-- Category header -->
-            <div class="flex items-center gap-3 mb-6">
-              {group.icon === 'Palette' && <Palette class="w-6 h-6" style="color: var(--color-accent)" />}
-              {group.icon === 'Cpu' && <Cpu class="w-6 h-6" style="color: var(--color-accent)" />}
-              {group.icon === 'Wrench' && <Wrench class="w-6 h-6" style="color: var(--color-accent)" />}
-              {group.icon === 'Compass' && <Compass class="w-6 h-6" style="color: var(--color-accent)" />}
-              <h3 class="font-semibold text-lg">{group.category}</h3>
+        skills.map((group) => {
+          const explor = isExplorando(group);
+          return (
+            <div class="pane skill-pane reveal">
+              <div class="pane-bar" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="path">[{slug(group.category)}]</span>
+              </div>
+              <h3>{group.category}</h3>
+              {explor && <p class="cat-note">{s.pane.explorandoNote}</p>}
+              <ul class="skill-list">
+                {group.items.map((sk) => {
+                  const filled = Math.floor(sk.level / (100 / BAR_CELLS));
+                  return (
+                    <li>
+                      <span class="skill-name">{sk.name}</span>
+                      <span class="skill-pct">{sk.level}%</span>
+                      <span
+                        class:list={["skill-blocks", explor && "explorando"]}
+                        aria-hidden="true"
+                      >
+                        {"▓".repeat(filled)}
+                        <span class="off">{"░".repeat(BAR_CELLS - filled)}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-
-            <!-- Skills list -->
-            <div class="space-y-4">
-              {group.items.map((skill) => (
-                <div>
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-sm font-medium">{skill.name}</span>
-                    <span
-                      class="text-xs font-mono"
-                      style="color: var(--color-accent)"
-                    >
-                      {skill.level}%
-                    </span>
-                  </div>
-                  <div class="skill-bar">
-                    <div
-                      class="skill-bar-fill"
-                      data-level={skill.level}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))
+          );
+        })
       }
-    </div>
-
-    <!-- Additional tools/soft skills -->
-    <div class="reveal mt-12">
-      <h3
-        class="text-sm font-mono mb-6 text-center"
-        style="color: var(--color-text-muted)"
-      >
-        {t.skills.alsoWorkWith}
-      </h3>
-      <div class="flex flex-wrap justify-center gap-3">
-        {
-          [
-            "Figma",
-            "Zod",
-            "ESLint",
-            "Prettier",
-            "Husky",
-            "Axios",
-            "NgZorro",
-
-          ].map((tool) => (
-            <span
-              class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:scale-105 cursor-default"
-              style="background-color: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-muted)"
-            >
-              {tool}
-            </span>
-          ))
-        }
-      </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* Skills — config output with block-char bars
+     (design/portfolio-refresh/02-terminal-harness.html).
+     Class is .skill-blocks, not .skill-bar: global.css already owns
+     .skill-bar for the legacy pill progress bar and would clip these glyphs. */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .skill-pane h3 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    padding: 1rem 1.25rem 0.25rem;
+  }
+
+  /* Explorando category note (artboard 02 .skill-pane .cat-note) */
+  .skill-pane .cat-note {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    padding: 0 1.25rem 0.5rem;
+  }
+
+  .skill-list {
+    list-style: none;
+    padding: 0.5rem 1.25rem 1.25rem;
+    margin: 0;
+  }
+
+  .skill-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .skill-list li:last-child {
+    border-bottom: none;
+  }
+
+  .skill-name {
+    color: var(--color-text);
+  }
+
+  .skill-pct {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .skill-blocks {
+    grid-column: 1 / -1;
+    color: var(--color-accent-light);
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    line-height: 1;
+  }
+
+  .skill-blocks .off {
+    color: var(--color-border);
+  }
+
+  /* core vs Explorando distinction (artboard 02) */
+  .skill-blocks.explorando {
+    color: var(--color-text-muted);
+  }
+
+  .skill-blocks.explorando .off {
+    color: var(--color-surface-2);
+  }
+
+  @media (max-width: 820px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .skills-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .skill-pane {
+      break-inside: avoid;
+    }
+  }
+</style>
