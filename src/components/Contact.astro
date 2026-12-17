@@ -87,7 +87,7 @@ const { personalInfo, contactServices } = useData(Astro.currentLocale);
 
       <!-- Right: contact form -->
       <div class="reveal">
-        <form id="contact-form" class="card space-y-5" novalidate>
+        <form id="contact-form" class="card space-y-5" data-required-msg={t.contact.formRequired}>
           <input type="hidden" name="access_key" value="f31d7ddd-fec9-4776-ad95-9e6cc0692a29" />
           <input type="hidden" name="from_name" value="Portfolio Contact Form" />
           <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
@@ -269,8 +269,26 @@ const { personalInfo, contactServices } = useData(Astro.currentLocale);
 
   toastClose?.addEventListener("click", hideToast);
 
+  for (const fieldName of ["name", "email", "message"]) {
+    const field = contactForm?.elements.namedItem(fieldName) as HTMLInputElement | HTMLTextAreaElement | null;
+    field?.addEventListener("input", () => field.setCustomValidity(""));
+  }
+
   contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const requiredMsg = contactForm.dataset.requiredMsg || "This field is required";
+    for (const fieldName of ["name", "email", "message"]) {
+      const field = contactForm.elements.namedItem(fieldName) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!field) continue;
+      field.value = field.value.trim();
+      if (!field.value) {
+        field.setCustomValidity(requiredMsg);
+        field.reportValidity();
+        return;
+      }
+      field.setCustomValidity("");
+    }
 
     if (submitBtn) submitBtn.disabled = true;
     btnDefault?.classList.replace("flex", "hidden");
