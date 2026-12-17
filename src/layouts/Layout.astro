@@ -3,7 +3,7 @@ import WAButton from "@/components/WAButton.astro";
 import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import { siteUrl, ogImage, author, jsonLd } from "../data/seo.ts";
-import { getLang, getAlternatePath } from "../i18n/utils";
+import { getLang, getAlternatePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   title?: string;
@@ -20,6 +20,19 @@ const pathname = new URL(Astro.request.url).pathname;
 const alternatePath = getAlternatePath(pathname, lang);
 const alternateLang = lang === "en" ? "es" : "en";
 const ogLocale = lang === "en" ? "en_US" : "es_MX";
+
+const t = useTranslations(Astro.currentLocale);
+const s = t.shell;
+
+// Terminal tabs: key hint [1]–[6] → section ids used by index pages.
+const tabs = [
+  { id: "intro", label: t.nav.home, path: s.paths.intro },
+  { id: "about", label: t.nav.about, path: s.paths.about },
+  { id: "experience", label: t.nav.experience, path: s.paths.experience },
+  { id: "projects", label: t.nav.projects, path: s.paths.projects },
+  { id: "skills", label: t.nav.skills, path: s.paths.skills },
+  { id: "contact", label: t.nav.contact, path: s.paths.contact },
+];
 ---
 
 <!doctype html>
@@ -72,14 +85,13 @@ const ogLocale = lang === "en" ? "en_US" : "es_MX";
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json" set:html={jsonLd} />
 
-    <!-- Theme initialization -->
+    <!-- Theme initialization — dark-first identity: light only when explicitly chosen -->
     <script is:inline>
       const saved = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      if (saved === "dark" || (!saved && prefersDark)) {
-        document.documentElement.classList.add("dark");
+      if (saved === "light") {
+        document.documentElement.classList.add("light");
+      } else {
+        document.documentElement.classList.remove("light");
       }
     </script>
 
@@ -87,12 +99,247 @@ const ogLocale = lang === "en" ? "en_US" : "es_MX";
     <Analytics />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main-content">{s.skip}</a>
+
+    <!-- Terminal title bar -->
+    <header class="term-titlebar">
+      <div class="titlebar-row">
+        <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="term-title">
+          {s.user}: <b>{s.homePath}</b> — {s.titleCmd}
+        </span>
+        <nav class="tabs" aria-label={s.navLabel}>
+          {
+            tabs.map((tab, i) => (
+              <a
+                class="tab-link"
+                href={`#${tab.id}`}
+                data-section={tab.id}
+                data-path={tab.path}
+              >
+                <kbd aria-hidden="true">{i + 1}</kbd>
+                {tab.label}
+              </a>
+            ))
+          }
+        </nav>
+        <button
+          id="term-theme-toggle"
+          class="term-icon-btn"
+          type="button"
+          aria-label={s.toggleTheme}
+          title={s.toggleTheme}
+        >
+          <span class="glyph light-off" aria-hidden="true">☾</span>
+          <span class="glyph light-on" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="main-content">
+      <slot />
+    </div>
+
+    <!-- tmux-like status bar (wave 2 contract: #status-path, #mode-chip) -->
+    <footer class="statusbar" aria-label={s.statusLabel}>
+      <span class="mode" id="mode-chip">{s.modeNormal}</span>
+      <span aria-hidden="true">{s.user}</span>
+      <span class="where" id="status-path">{s.paths.intro}</span>
+      <span class="hints">
+        <span><kbd>1</kbd>–<kbd>6</kbd>&nbsp;{s.hintSections}</span>
+        <span>
+          <button type="button" class="hint-btn" id="help-open">
+            <kbd>?</kbd>&nbsp;{s.hintHelp}
+          </button>
+        </span>
+      </span>
+    </footer>
+
+    <!-- Help overlay (native dialog: Esc + focus restore built-in, Tab trap added) -->
+    <dialog id="help-dialog" class="help-backdrop" aria-labelledby="help-title">
+      <div class="help-box">
+        <div class="pane-bar">
+          <span class="dot" aria-hidden="true"></span>
+          <strong id="help-title">{s.help.title}</strong>
+          <span class="help-esc">{s.help.esc}</span>
+        </div>
+        <ul class="help-list">
+          <li>
+            <span>{s.help.goTo}</span>
+            <span class="keys"><kbd>1</kbd>…<kbd>6</kbd></span>
+          </li>
+          <li>
+            <span>{s.help.selectProject}</span>
+            <span class="keys"><kbd>p</kbd> + <kbd>↑</kbd><kbd>↓</kbd></span>
+          </li>
+          <li>
+            <span>{s.help.openProject}</span>
+            <span class="keys"><kbd>↵</kbd></span>
+          </li>
+          <li>
+            <span>{s.help.exitSelect}</span>
+            <span class="keys"><kbd>Esc</kbd></span>
+          </li>
+          <li>
+            <span>{s.help.thisPanel}</span>
+            <span class="keys"><kbd>?</kbd></span>
+          </li>
+          <li>
+            <span>{s.help.standardNav}</span>
+            <span class="keys"><kbd>Tab</kbd> / <kbd>↵</kbd></span>
+          </li>
+        </ul>
+        <p class="help-note">{s.help.note}</p>
+        <button type="button" class="btn btn-outline help-close" id="help-close">
+          {s.help.close}
+        </button>
+      </div>
+    </dialog>
 
     <!-- WhatsApp floating button -->
     <WAButton />
 
     <!-- Scroll reveal -->
     <script src="../scripts/scroll.ts"></script>
+
+    <!-- Terminal shell behavior -->
+    <script>
+      (() => {
+        "use strict";
+        const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const IDS = ["intro", "about", "experience", "projects", "skills", "contact"];
+
+        // ── Theme toggle (dark default, .light is the toggle) ──────────
+        const themeBtn = document.getElementById("term-theme-toggle");
+        themeBtn?.addEventListener("click", () => {
+          const html = document.documentElement;
+          const light = html.classList.toggle("light");
+          localStorage.setItem("theme", light ? "light" : "dark");
+        });
+
+        // ── Scroll spy: status bar path + active tab ───────────────────
+        const tabs = Array.from(document.querySelectorAll("nav.tabs a[data-section]"));
+        const pathEl = document.getElementById("status-path");
+        const pathById = {};
+        tabs.forEach((a) => {
+          pathById[a.getAttribute("data-section")] = a.getAttribute("data-path") || "~";
+        });
+        function setActive(id) {
+          tabs.forEach((a) => {
+            if (a.getAttribute("data-section") === id) {
+              a.setAttribute("aria-current", "true");
+            } else {
+              a.removeAttribute("aria-current");
+            }
+          });
+          if (pathEl && pathById[id]) pathEl.textContent = pathById[id];
+        }
+        const sections = IDS.map((id) => document.getElementById(id)).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const spy = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) setActive(e.target.id);
+              });
+            },
+            { rootMargin: "-40% 0px -55% 0px" },
+          );
+          sections.forEach((sec) => spy.observe(sec));
+        }
+        tabs.forEach((a) => {
+          a.addEventListener("click", () => {
+            const id = a.getAttribute("data-section");
+            if (id) setActive(id);
+          });
+        });
+
+        // ── Help overlay (native dialog + focus trap) ──────────────────
+        const help = document.getElementById("help-dialog");
+        const helpOpenBtn = document.getElementById("help-open");
+        const helpCloseBtn = document.getElementById("help-close");
+        const helpIsOpen = () => !!help && help.hasAttribute("open");
+        function openHelp() {
+          if (!help || helpIsOpen()) return;
+          if (typeof help.showModal === "function") help.showModal();
+          else help.setAttribute("open", "");
+          helpCloseBtn?.focus();
+        }
+        function closeHelp() {
+          if (!helpIsOpen()) return;
+          if (typeof help.close === "function") help.close();
+          else help.removeAttribute("open");
+        }
+        helpOpenBtn?.addEventListener("click", openHelp);
+        helpCloseBtn?.addEventListener("click", closeHelp);
+        help?.addEventListener("click", (e) => {
+          if (e.target === help) closeHelp();
+        });
+        // Focus trap: keep Tab cycling inside the dialog.
+        help?.addEventListener("keydown", (e) => {
+          if (e.key !== "Tab") return;
+          const focusables = Array.from(
+            help.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"),
+          );
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
+
+        // ── Global keyboard: ? help + 1–6 section jumps ────────────────
+        function inFormField(el) {
+          return !!(el && el.closest && el.closest("input, textarea, select, [contenteditable]"));
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+          // While the help dialog is open it owns the keyboard.
+          if (helpIsOpen()) {
+            if (e.key === "?" || e.key === "Escape") {
+              e.preventDefault();
+              closeHelp();
+            }
+            return;
+          }
+
+          // Never hijack keys while the user is typing in a field.
+          if (inFormField(e.target)) return;
+
+          if (e.key === "?") {
+            e.preventDefault();
+            openHelp();
+            return;
+          }
+
+          const n = Number.parseInt(e.key, 10);
+          if (n >= 1 && n <= IDS.length) {
+            const sec = document.getElementById(IDS[n - 1]);
+            if (!sec) return;
+            e.preventDefault();
+            sec.scrollIntoView({ behavior: mqReduce.matches ? "auto" : "smooth" });
+            setActive(IDS[n - 1]);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
+
+<style>
+  /* theme glyph visibility follows the .light toggle */
+  .light-on {
+    display: none;
+  }
+  :global(html.light) .light-on {
+    display: inline;
+  }
+  :global(html.light) .light-off {
+    display: none;
+  }
+</style>
