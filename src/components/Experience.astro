@@ -1,82 +1,134 @@
 ---
-import { Laptop, Rocket, Settings, MapPin, ChevronRight } from "@lucide/astro";
 import { useTranslations, useData } from "../i18n/utils";
 
 const t = useTranslations(Astro.currentLocale);
+const s = t.shell;
 const { experiences } = useData(Astro.currentLocale);
+
+// Decorative commit-style short hash, derived deterministically from the entry
+// content (not a real repository hash, but stable across builds/locales).
+function shortHash(input: string): string {
+  let h = 5381;
+  for (let i = 0; i < input.length; i++) {
+    h = ((h << 5) + h + input.charCodeAt(i)) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0").slice(0, 7);
+}
 ---
 
-<section id="experience" class="relative">
-  <div
-    class="absolute inset-0 opacity-[0.02] pointer-events-none"
-    style="background: radial-gradient(ellipse at 80% 50%, var(--color-accent) 0%, transparent 60%)"
-  >
-  </div>
-
-  <div class="section-container relative">
-    <!-- Section header -->
-    <div class="reveal mb-16">
-      <p class="text-sm font-mono mb-2" style="color: var(--color-accent)">
-        {t.experience.tag}
-      </p>
-      <h2 class="section-title">{t.experience.title}</h2>
-      <p class="section-subtitle">
-        {t.experience.subtitle}
-      </p>
+<section id="experience" tabindex="-1" aria-labelledby="exp-h">
+  <div class="section-container">
+    <div class="section-cmd">
+      <span class="dollar" aria-hidden="true">$</span>
+      <h2 id="exp-h">{s.prompts.experience}</h2>
     </div>
+    <p class="section-note">{t.experience.subtitle}</p>
 
-    <!-- Timeline -->
-    <div class="relative pl-8 border-l" style="border-color: var(--color-border)">
-      {
-        experiences.map((exp, i) => (
-          <div
-            class={`reveal relative pb-12 last:pb-0 timeline-item`}
-            style={`animation-delay: ${i * 0.15}s`}
-          >
-            <!-- Timeline dot -->
-            <div
-              class="absolute -left-[2.35rem] top-1 w-8 h-8 rounded-xl flex items-center justify-center"
-              style="background-color: var(--color-surface); border: 2px solid var(--color-accent)"
-            >
-              {exp.icon === 'Laptop' && <Laptop class="w-4 h-4" style="color: var(--color-accent)" />}
-              {exp.icon === 'Rocket' && <Rocket class="w-4 h-4" style="color: var(--color-accent)" />}
-              {exp.icon === 'Settings' && <Settings class="w-4 h-4" style="color: var(--color-accent)" />}
-            </div>
-
-            <!-- Card -->
-            <div class="card ml-4">
-              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-                <div>
-                  <h3 class="text-lg font-semibold">{exp.title}</h3>
-                  <p class="text-sm font-medium mt-0.5" style="color: var(--color-accent)">
-                    {exp.company}
-                  </p>
-                </div>
-                <div class="text-right">
-                  <span
-                    class="text-xs font-mono px-3 py-1 rounded-full"
-                    style="background-color: var(--color-surface-2); color: var(--color-text-muted)"
-                  >
-                    {exp.period}
+    <div class="pane reveal">
+      <div class="pane-bar" aria-hidden="true">
+        <span class="dot"></span>
+        <span class="path">{s.pane.history}</span>
+      </div>
+      <div class="pane-body">
+        <div class="gitlog">
+          {
+            experiences.map((exp, i) => (
+              <article class={`log-entry${i === 0 ? " current" : ""}`}>
+                <p class="log-meta">
+                  <span class="hash" aria-hidden="true">
+                    {shortHash(`${exp.title}|${exp.period}`)}
                   </span>
-                  <p class="text-xs mt-1 flex items-center gap-1" style="color: var(--color-text-muted)">
-                    <MapPin class="w-3 h-3" />{exp.location}
-                  </p>
-                </div>
-              </div>
-
-              <ul class="space-y-2">
-                {exp.description.map((item) => (
-                  <li class="flex gap-2 text-sm" style="color: var(--color-text-muted)">
-                    <ChevronRight class="w-3.5 h-3.5 mt-0.5 shrink-0" style="color: var(--color-accent)" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))
-      }
+                  <span>{exp.period}</span>
+                  <span>{exp.location}</span>
+                </p>
+                <h3>{exp.title}</h3>
+                <p class="log-company">{exp.company}</p>
+                <ul class="log-desc">
+                  {exp.description.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .gitlog {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .gitlog::before {
+    content: "";
+    position: absolute;
+    left: 0.4rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 1px;
+    background: var(--color-border);
+  }
+  .log-entry {
+    position: relative;
+    padding: 0 0 2rem;
+  }
+  .log-entry:last-child {
+    padding-bottom: 0;
+  }
+  .log-entry::before {
+    content: "";
+    position: absolute;
+    left: -1.25rem;
+    top: 0.55rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--color-bg);
+    border: 2px solid var(--color-text-muted);
+  }
+  .log-entry.current::before {
+    border-color: var(--color-accent-light);
+    background: var(--color-accent);
+  }
+  .log-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .log-meta .hash {
+    color: var(--color-accent-light);
+  }
+  .log-entry h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0.3rem 0 0.1rem;
+  }
+  .log-company {
+    font-size: 0.9rem;
+    color: var(--color-accent-light);
+    margin-bottom: 0.6rem;
+  }
+  .log-desc {
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+  }
+  .log-desc li {
+    padding-left: 1.25rem;
+    position: relative;
+    margin-top: 0.3rem;
+  }
+  .log-desc li::before {
+    content: "-";
+    position: absolute;
+    left: 0.25rem;
+    color: var(--color-text-muted);
+  }
+</style>

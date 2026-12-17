@@ -1,121 +1,152 @@
 ---
-import { ExternalLink, Code, MapPin, Mail } from "@lucide/astro";
 import { useTranslations, useData, getLang } from "../i18n/utils";
 
 const t = useTranslations(Astro.currentLocale);
-const { personalInfo, aboutStats } = useData(Astro.currentLocale);
+const s = t.shell;
 const lang = getLang(Astro.currentLocale);
+const { personalInfo } = useData(Astro.currentLocale);
 const cvPath = lang === "en" ? "/en/cv" : "/cv";
+
+// perfil.toml — TOML keys are language-neutral config identifiers; values are
+// real data. Localized labels reuse existing ui.ts keys where they exist.
+const profileRows: Array<{ key: string; value?: string; slot?: "location" | "email" | "status" }> =
+  [
+    { key: "name", value: personalInfo.name },
+    { key: "role", value: personalInfo.role },
+    { key: "base", slot: "location" },
+    { key: "email", slot: "email" },
+    { key: "stack", value: "Angular · Astro · TypeScript" },
+    { key: lang === "en" ? "learning" : "en_curso", value: "Go · Kotlin · Supabase" },
+    { key: "status", slot: "status" },
+  ];
 ---
 
-<section id="about" class="relative">
+<section id="about" tabindex="-1" aria-labelledby="about-h">
   <div class="section-container">
-    <!-- Section header -->
-    <div class="reveal mb-16">
-      <p class="text-sm font-mono mb-2" style="color: var(--color-accent)">
-        {t.about.tag}
-      </p>
-      <h2 class="section-title">{t.about.title}</h2>
+    <div class="section-cmd">
+      <span class="dollar" aria-hidden="true">$</span>
+      <h2 id="about-h">{s.prompts.about}</h2>
     </div>
+    <p class="section-note">{t.about.title}</p>
 
-    <div class="grid md:grid-cols-2 gap-16 items-center">
-      <!-- Left: avatar + stats -->
-      <div class="reveal-left">
-        <!-- Avatar container -->
-        <div class="relative w-fit mx-auto md:mx-0">
-          <div
-            class="w-64 h-64 rounded-3xl overflow-hidden relative"
-            style="border: 2px solid var(--color-border)"
-          >
-            <!-- Placeholder avatar — reemplaza con tu foto -->
-            <div
-              class="w-full h-full flex items-center justify-center"
-              style="background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(236,72,153,0.1) 100%)"
-            >
-              <Code class="w-20 h-20" style="color: var(--color-accent)" />
-            </div>
-          </div>
-          <!-- Decorative corner -->
-          <div
-            class="absolute -bottom-4 -right-4 w-20 h-20 rounded-2xl -z-10"
-            style="background-color: var(--color-accent); opacity: 0.15"
-          >
-          </div>
-          <div
-            class="absolute -top-4 -left-4 w-12 h-12 rounded-xl -z-10"
-            style="background-color: var(--color-accent); opacity: 0.1"
-          >
-          </div>
+    <div class="about-grid">
+      <!-- README pane -->
+      <div class="pane reveal">
+        <div class="pane-bar" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="path">{s.pane.readme}</span>
         </div>
-
-        <!-- Stats -->
-        <div class="grid grid-cols-2 gap-4 mt-8">
-          {
-            aboutStats.map((stat) => (
-              <div
-                class="rounded-2xl p-4 text-center"
-                style="background-color: var(--color-surface); border: 1px solid var(--color-border)"
-              >
-                <p
-                  class="text-2xl font-bold mb-1 gradient-text"
-                >
-                  {stat.value}
-                </p>
-                <p class="text-xs" style="color: var(--color-text-muted)">
-                  {stat.label}
-                </p>
-              </div>
-            ))
-          }
+        <div class="pane-body prose">
+          <p>{personalInfo.bio}</p>
+          <p>{t.about.p2}</p>
+          <p>{t.about.p3}</p>
+          <a href={cvPath} target="_blank" rel="noopener noreferrer" class="btn-outline about-cv">
+            <span class="prompt" aria-hidden="true">$</span> {t.about.viewCV}
+          </a>
         </div>
       </div>
 
-      <!-- Right: content -->
-      <div class="reveal space-y-6">
-        <p class="text-lg leading-relaxed" style="color: var(--color-text-muted)">
-          {personalInfo.bio}
-        </p>
-
-        <p class="text-base leading-relaxed" style="color: var(--color-text-muted)">
-          {t.about.p2}
-        </p>
-
-        <p class="text-base leading-relaxed" style="color: var(--color-text-muted)">
-          {t.about.p3}
-        </p>
-
-        <!-- Info grid -->
-        <div
-          class="grid grid-cols-1 gap-3 pt-4 border-t"
-          style="border-color: var(--color-border)"
-        >
-          <div class="flex items-center gap-3">
-            <MapPin class="w-5 h-5 shrink-0" style="color: var(--color-accent)" />
-            <div>
-              <p class="text-xs" style="color: var(--color-text-muted)">{t.about.location}</p>
-              <p class="text-sm font-medium">{personalInfo.location}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3">
-            <Mail class="w-5 h-5 shrink-0" style="color: var(--color-accent)" />
-            <div>
-              <p class="text-xs" style="color: var(--color-text-muted)">{t.about.email}</p>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                class="text-sm font-medium transition-colors duration-200"
-                style="color: var(--color-accent)"
-              >
-                {personalInfo.email}
-              </a>
-            </div>
-          </div>
+      <!-- perfil.toml pane -->
+      <div class="pane reveal">
+        <div class="pane-bar" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="path">{s.pane.profile}</span>
         </div>
-
-        <a href={cvPath} target="_blank" rel="noopener noreferrer" class="btn-primary w-fit">
-          {t.about.viewCV}
-          <ExternalLink class="w-4 h-4" />
-        </a>
+        <div class="pane-body">
+          <table class="kv">
+            <caption>{s.pane.profile}</caption>
+            <tbody>
+              {
+                profileRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.key}</th>
+                    <td>
+                      {row.slot === "location" && personalInfo.location}
+                      {row.slot === "email" && (
+                        <a href={`mailto:${personalInfo.email}`} class="kv-link">
+                          {personalInfo.email}
+                        </a>
+                      )}
+                      {row.slot === "status" && (
+                        <span class="chip chip-live">{t.intro.available}</span>
+                      )}
+                      {!row.slot && row.value}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .prose {
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+  .prose p + p {
+    margin-top: 1rem;
+  }
+  .about-cv {
+    margin-top: 1.5rem;
+  }
+  .about-cv .prompt {
+    opacity: 0.7;
+  }
+  .kv {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .kv caption {
+    text-align: left;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    padding-bottom: 0.5rem;
+    caption-side: top;
+  }
+  .kv th,
+  .kv td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.55rem 0.25rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .kv th {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    white-space: nowrap;
+    padding-right: 1rem;
+  }
+  .kv td {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kv tr:last-child th,
+  .kv tr:last-child td {
+    border-bottom: none;
+  }
+  .kv-link {
+    color: var(--color-accent-light);
+    word-break: break-all;
+  }
+  .kv-link:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 820px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

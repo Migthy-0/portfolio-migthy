@@ -1,10 +1,31 @@
 ---
 ---
-<div
-  class="w-full max-w-5xl mx-auto px-6"
->
-  <div
-    class="h-px w-full"
-    style="background: linear-gradient(to right, transparent, var(--color-border), transparent)"
-  ></div>
+
+<!-- Terminal comment divider: a section marker in the session log -->
+<div class="divider" aria-hidden="true">
+  <span class="divider-line"></span>
+  <span class="divider-mark">// ─</span>
+  <span class="divider-line"></span>
 </div>
+
+<style>
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .divider-line {
+    flex: 1;
+    height: 0;
+    border-top: 1px dashed var(--color-border);
+  }
+  .divider-mark {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    flex: none;
+  }
+</style>
