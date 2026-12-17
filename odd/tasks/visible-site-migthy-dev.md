@@ -31,6 +31,8 @@ T5 — S1e — Unused PDFs/images cleanup + motion removal — route: gentle-ai-
 
 ## Log
 
+L-close — Migration to Vercel COMPLETE (2026-12-16): repo imported to Vercel (Astro preset, production branch main); domains migthy.dev (Production, A 76.76.21.21 at Cloudflare) + www (308 permanent to apex, CNAME 245f1884344965b1.vercel-dns-017.com); heydiana CNAME 2807c2987f6caeac.vercel-dns-017.com and play CNAME d17103ce8b152d71.vercel-dns-017.com verified 200. Search Console domain property verified via TXT; sitemap-index.xml submitted and Correcto. Vercel Web Analytics added (ed87290). Node.js Version set 22.x for parity with .nvmrc (applies on next deploy). Netlify: custom domains removed by owner; old portfolio site ngmigthy.netlify.app verified 404 (already deleted); gym site hevy-routine.netlify.app verified 200 and untouched. Production verified: 4 routes 200, sitemap 4 URLs, robots 200, both CV PDFs 200 with exact regenerated sizes, analytics script present, canonical https://migthy.dev.
+
 L1 — User (verbatim): "pues quiero que arreglemos mi sitio con tus recomendaciones mi cielo, quiero sere visible en internet porfa"
 L2 — User (verbatim, earlier): "quiero que revises mi portfolio, lo vamos amigrar a vercel, ya que no quiero dejar nada en netlify, solo la rutina de mi gym" / "primero revisa mi codigo dime si la arquitectura es la adecuada, respondiendo eso te digo como seguimos avanzando"
 L3 — User (verbatim, earlier): "si amor, el gym no vive aqui, solo era info, ahora mi amor, te presumo que compre mi primer dominio visitalo migthy.dev"
