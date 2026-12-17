@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "qesv7idc",
+      "file": "01-desktop-es.html",
+      "selector": "#intro > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(3)",
+      "excerpt": "5+ Años en TI",
+      "comment": "revisa el espacio que hay abajo, se tapa con la card de atras",
+      "createdAt": "2026-12-17T20:19:22.828Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T20:22:18.456Z",
+      "resolvedAt": "2026-12-17T20:24:52.309Z",
+      "resolution": "Applied in the real source and re-snapshotted: hero photo no longer stretches/overlaps the stats card, skill bars now 20 cells with rounded levels and a visible empty track, footer \"built with\" text removed."
+    },
+    {
+      "id": "grvpym8e",
+      "file": "01-desktop-es.html",
+      "selector": "#intro > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+      "excerpt": "3+ Años como dev 14+ Proyectos completados 5+ Años en TI 8+ Tecnologías principales",
+      "comment": "aqui se rompe con el comentario 1",
+      "createdAt": "2026-12-17T20:19:33.200Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T20:22:18.456Z",
+      "resolvedAt": "2026-12-17T20:24:52.309Z",
+      "resolution": "Applied in the real source and re-snapshotted: hero photo no longer stretches/overlaps the stats card, skill bars now 20 cells with rounded levels and a visible empty track, footer \"built with\" text removed."
+    },
+    {
+      "id": "9lb3af06",
+      "file": "01-desktop-es.html",
+      "selector": "#about > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+      "excerpt": "~/portfolio/perfil.toml name Cesar Alejandro Jaramillo Ramirez role Frontend Developer base Irapuato, Guanajuato, México email cesarjaramillormz@gmail.com stack Angular · Astro · TypeScript en_curso Go · Kotlin · Supabase ingles B1 lectura · A2+ escritura (CEFR) clases_ingles Sábados · desde dic 202",
+      "comment": "aqui hay alguna razon por las que aun vienen como name, role? es para semejar una terminal real?",
+      "createdAt": "2026-12-17T20:20:07.211Z",
+      "status": "open",
+      "sentAt": "2026-12-17T20:22:18.456Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "fy7wj0ay",
+      "file": "01-desktop-es.html",
+      "selector": "#projects > div",
+      "excerpt": "$ ls -la ~/proyectos Una selección de proyectos que muestran mis habilidades y pasión. p Navega con p y flechas, ábrelos con ↵ [01] migthy-games ● en vivo Migthy Games Plataforma de juegos de fiesta multijugador en vivo: Impostor, Subasta y Basta con salas en tiempo real, catálogo generado con Gemin",
+      "comment": "mis proyectos ya tenia fotos, creo dime si agregar imagenes vende mas o asi estqa bien",
+      "createdAt": "2026-12-17T20:20:39.406Z",
+      "status": "open",
+      "sentAt": "2026-12-17T20:22:18.456Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "3kbhdgrl",
+      "file": "01-desktop-es.html",
+      "selector": "#skills > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > ul > li:nth-of-type(1) > span:nth-of-type(3)",
+      "excerpt": "▓▓▓▓▓▓▓▓ ░░",
+      "comment": "estas partes me gusta, pero siento que da una mala señal se ve la barrita morada como muy lejos o muy corta antes de llegar al 100% aun que el texto dice 85, es decir que estaria muy cerca, revisa todos estos campos de las skills",
+      "createdAt": "2026-12-17T20:21:35.713Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T20:22:18.456Z",
+      "resolvedAt": "2026-12-17T20:24:52.309Z",
+      "resolution": "Applied in the real source and re-snapshotted: hero photo no longer stretches/overlaps the stats card, skill bars now 20 cells with rounded levels and a visible empty track, footer \"built with\" text removed."
+    },
+    {
+      "id": "krtlzf7y",
+      "file": "01-desktop-es.html",
+      "selector": "#main-content > footer > div > p",
+      "excerpt": "© 2026 Cesar Alejandro Jaramillo Ramirez · Construido con Astro & Tailwind CSS exit 0",
+      "comment": "quita el texto de \"construido con astro & trailwind css\"",
+      "createdAt": "2026-12-17T20:22:15.382Z",
+      "status": "resolved",
+      "sentAt": "2026-12-17T20:22:18.456Z",
+      "resolvedAt": "2026-12-17T20:24:52.309Z",
+      "resolution": "Applied in the real source and re-snapshotted: hero photo no longer stretches/overlaps the stats card, skill bars now 20 cells with rounded levels and a visible empty track, footer \"built with\" text removed."
+    }
+  ]
+}

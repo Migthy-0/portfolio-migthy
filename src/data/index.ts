@@ -159,13 +159,13 @@ export const projects = [
     image: "/projects/portal-finanzas.jpg",
   },
   {
-    title: "El Archivo Simpsons",
+    title: "Gym Routine",
     description:
-      "Explorador de personajes de Los Simpson consumiendo la API oficial con validación de datos mediante Zod y diseño oscuro estilo fan-site.",
-    tags: ["Astro", "TypeScript", "Zod", "Tailwind CSS"],
-    github: "",
-    demo: "",
-    image: "/projects/simpsons-api.jpg",
+      "Rutina de entrenamiento de 4 semanas como app web instalable y offline (PWA): rutina por día con cargas por atleta, checks de ejercicios hechos y un catálogo de 156 ejercicios con búsqueda y filtros. Generada con la skill gym-coach.",
+    tags: ["Astro", "React", "TypeScript", "Tailwind CSS", "PWA"],
+    github: "https://github.com/Migthy-0/migthy-routine",
+    demo: "https://routine.migthy.dev",
+    image: "/projects/gym-routine.jpg",
   },
   {
     title: "Sistema de Tickets — Holiday Inn",

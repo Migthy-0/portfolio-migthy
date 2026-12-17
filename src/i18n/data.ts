@@ -163,13 +163,13 @@ const enData = {
       image: "/projects/portal-finanzas.jpg",
     },
     {
-      title: "The Simpsons Archive",
+      title: "Gym Routine",
       description:
-        "Simpsons character explorer consuming the official API with Zod data validation and a dark fan-site design.",
-      tags: ["Astro", "TypeScript", "Zod", "Tailwind CSS"],
-      github: "",
-      demo: "",
-      image: "/projects/simpsons-api.jpg",
+        "4-week training routine as an installable, offline-capable web app (PWA): a per-day routine with per-athlete loads, done-exercise checkboxes and a 156-exercise catalog with search and filters. Generated with the gym-coach skill.",
+      tags: ["Astro", "React", "TypeScript", "Tailwind CSS", "PWA"],
+      github: "https://github.com/Migthy-0/migthy-routine",
+      demo: "https://routine.migthy.dev",
+      image: "/projects/gym-routine.jpg",
     },
     {
       title: "Ticket System — Holiday Inn",

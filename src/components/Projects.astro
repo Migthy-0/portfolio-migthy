@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { useTranslations, useData } from "../i18n/utils";
 
 const t = useTranslations(Astro.currentLocale);
@@ -11,6 +12,11 @@ type Project = (typeof projects)[number];
 // stay untouched); artboard 02 panels render no thumbnails.
 const panePath = (p: Project) => p.image.replace(/^\/projects\//, "").replace(/\.[a-z]+$/i, "");
 
+// Screenshots live in src/assets/projects; the data `image` key names the file.
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*.{jpg,svg}", { eager: true });
+const shotFile = (p: Project) => p.image.replace(/^\/projects\//, "");
+const shotSrc = (p: Project) => shots[`../assets/projects/${shotFile(p)}`]?.default;
+const altPrefix = Astro.currentLocale === "en" ? "Screenshot of" : "Captura de";
 
 // Status chip derived from the project's real data, matching artboard 02:
 // live demo → "en vivo"; Android → apk; Go → binaries; linkless AWS →
@@ -74,9 +80,28 @@ function statusChip(p: Project): { label: string; live: boolean } {
                 <span class="path" aria-hidden="true">{panePath(project)}</span>
                 <span class={`proj-state chip${chip.live ? " chip-live" : ""}`}>{chip.label}</span>
               </header>
-              <div class="proj-body">
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
+              <div class="proj-row">
+                {shotSrc(project) && (
+                  <figure class="proj-shot">
+                    <div class="proj-shot-bar" aria-hidden="true">
+                      <span class="dot" />
+                      <span>~/proyectos/{shotFile(project)}</span>
+                    </div>
+                    <Image
+                      src={shotSrc(project)}
+                      alt={`${altPrefix} ${project.title}`}
+                      width={1200}
+                      height={630}
+                      widths={[460, 920]}
+                      sizes="(max-width: 820px) 100vw, 230px"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
+                <div class="proj-body">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
               </div>
               <div class="tags">
                 {project.tags.map((tag) => (
@@ -171,6 +196,54 @@ function statusChip(p: Project): { label: string; live: boolean } {
     flex: 1;
   }
 
+  /* Screenshot thumbnail — artboard 04-proyectos-con-capturas. */
+  .proj-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem 1.1rem 0;
+  }
+
+  .proj-row .proj-body {
+    padding: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .proj-shot {
+    order: 2;
+    flex: none;
+    width: 230px;
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--color-surface-2);
+  }
+
+  .proj-shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .proj-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
   .proj-body h3 {
     font-family: var(--font-sans);
     font-size: 1.05rem;
@@ -248,6 +321,14 @@ function statusChip(p: Project): { label: string; live: boolean } {
   @media (max-width: 820px) {
     .proj-grid {
       grid-template-columns: 1fr;
+    }
+    .proj-row {
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .proj-shot {
+      order: 0;
+      width: 100%;
     }
   }
 

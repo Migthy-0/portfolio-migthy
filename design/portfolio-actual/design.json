@@ -1,0 +1,34 @@
+{
+  "title": "Portafolio actual — snapshot del sitio real",
+  "brief": "Faithful self-contained static snapshots of the current built portfolio (migthy.dev) so the owner can comment on what he actually sees. Reveals forced visible; analytics and remote fonts stripped.",
+  "artboards": [
+    {
+      "file": "01-desktop-es.html",
+      "title": "Portafolio actual — escritorio (ES)",
+      "tradeoff": "Snapshot of the real site as of today; comment here to request changes",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-mobile-es.html",
+      "title": "Portafolio actual — móvil (ES)",
+      "tradeoff": "Snapshot of the real site as of today; comment here to request changes",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "03-desktop-en.html",
+      "title": "Portafolio actual — escritorio (EN)",
+      "tradeoff": "Snapshot of the real site as of today; comment here to request changes",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-proyectos-con-capturas.html",
+      "title": "Proyectos con capturas + Gym Routine",
+      "tradeoff": "Preview: project cards with screenshots and a neutral Gym Routine card; approved and implemented in the real site",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
