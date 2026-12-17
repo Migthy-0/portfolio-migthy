@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cesar Jaramillo — Frontend Developer · Portfolio editorial</title>
+<meta name="description" content="Portafolio de Cesar Alejandro Jaramillo Ramirez, Frontend Developer con Harness Engineering, en Irapuato, Guanajuato. Casos de estudio reales." />
+<style>
+/* ============================================================
+   01 · EDITORIAL CASE STUDIES — light-first magazine direction
+   Tokens exclusively from design/system.md (src/styles/global.css).
+   Artboard viewport: 1440 × 900. Fonts: system stacks only.
+   ============================================================ */
+
+:root {
+  /* Colors (light, :root) — design/system.md */
+  --color-accent: #7c3aed;
+  --color-accent-light: #a78bfa;
+  --color-accent-10: rgba(124, 58, 237, 0.1);
+  --color-accent-20: rgba(124, 58, 237, 0.2);
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-wa: #25d366; /* WhatsApp float, component rule */
+
+  /* Typography — artboard fallback stacks from system.md
+     (production webfonts: DM Sans / JetBrains Mono) */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius / spacing rhythm — system.md */
+  --radius-card: 1rem;      /* rounded-2xl */
+  --radius-btn: 0.75rem;    /* rounded-xl  */
+  --radius-tag: 9999px;     /* rounded-full */
+  --pad-card: 1.5rem;       /* p-6 */
+  --col: 60rem;             /* reading column inside max-w-5xl rhythm */
+
+  /* Shadows — system.md */
+  --shadow-card: 0 12px 40px -10px rgba(124, 58, 237, 0.15);
+  --shadow-btn: 0 8px 24px -8px rgba(124, 58, 237, 0.5);
+  --shadow-wa: 0 4px 20px rgba(37, 211, 102, 0.4);
+
+  /* Semantic helpers derived from tokens */
+  --link: var(--color-accent);
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #5b21b6; /* accent-dark, component rule */
+  --tag-text: var(--color-accent); /* AA override of accent-light in light mode (see self-check) */
+
+  /* Motion — system.md durations */
+  --dur: 0.6s;
+  --ease: ease;
+}
+
+html.dark {
+  /* Colors (dark, .dark) — design/system.md */
+  --color-bg: #0f0f14;
+  --color-surface: #1a1a24;
+  --color-surface-2: #22222f;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #2d2d3d;
+  --link: var(--color-accent-light);
+  --tag-text: var(--color-accent-light);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: background-color 0.3s ease, color 0.3s ease; /* theme transition */
+}
+
+/* ---------- foundational roles ---------- */
+h1, h2, h3, h4 { margin: 0; line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; }
+p { margin: 0; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--color-accent-light); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--color-accent); color: var(--btn-primary-text);
+  padding: 0.75rem 1.25rem; border-radius: var(--radius-btn); z-index: 60;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.875rem clamp(1.25rem, 4vw, 3rem);
+  background: var(--color-bg);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.3s ease;
+}
+.wordmark {
+  font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text);
+  text-decoration: none;
+}
+.wordmark b { color: var(--color-accent); }
+.topbar .spacer { flex: 1; }
+.topbar .loc { display: none; }
+@media (min-width: 62rem) { .topbar .loc { display: block; } }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; min-width: 40px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-btn);
+  background: var(--color-surface); color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.icon-btn:hover { border-color: var(--color-accent-light); transform: translateY(-2px); }
+.icon-btn svg { width: 18px; height: 18px; }
+html.dark .i-sun { display: none; }
+html:not(.dark) .i-moon { display: none; }
+
+/* ---------- layout: sticky editorial index rail ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 90rem;
+  margin: 0 auto;
+}
+@media (min-width: 68rem) {
+  .layout { grid-template-columns: 15.5rem minmax(0, 1fr); }
+}
+
+.rail { padding: 2rem clamp(1.25rem, 3vw, 2rem) 0; }
+@media (max-width: 67.99rem) {
+  /* keep the index reachable as a sticky monospace strip on narrow screens */
+  .rail { position: sticky; top: 3.55rem; z-index: 40; background: var(--color-bg); padding: 0.5rem clamp(1.25rem, 3vw, 2rem) 0; transition: background-color 0.3s ease; }
+  .rail__label { display: none; }
+}
+@media (min-width: 68rem) {
+  .rail {
+    position: sticky; top: 3.75rem;
+    align-self: start;
+    height: calc(100vh - 3.75rem);
+    display: flex; flex-direction: column;
+  }
+}
+.rail__label { margin-bottom: 0.875rem; }
+.rail nav ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: row; gap: 0.25rem;
+  overflow-x: auto; border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.75rem; scrollbar-width: thin;
+}
+@media (min-width: 68rem) {
+  .rail nav ol {
+    display: flex; flex-direction: column; gap: 0.125rem;
+    overflow: visible; border-bottom: 0; padding-bottom: 0;
+  }
+}
+.rail nav a {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  padding: 0.5rem 0.625rem; min-height: 44px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em;
+  color: var(--color-text-muted); text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.rail nav a i { font-style: normal; font-size: 0.6875rem; opacity: 0.7; }
+.rail nav a:hover { color: var(--link); }
+.rail nav a[aria-current="true"] {
+  color: var(--color-text); border-left-color: var(--color-accent);
+  background: var(--color-accent-10); font-weight: 700;
+}
+.rail__note {
+  display: none; margin-top: auto; padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--color-border);
+}
+@media (min-width: 68rem) { .rail__note { display: block; } }
+.rail__note .dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-accent); margin-right: 0.5rem;
+}
+.rail__note p { font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; }
+.rail__note .mono { display: block; margin-bottom: 0.5rem; }
+
+main { min-width: 0; padding: 0 clamp(1.25rem, 4vw, 4rem); }
+
+section { padding: clamp(4rem, 9vh, 7rem) 0; border-top: 1px solid var(--color-border); scroll-margin-top: 4.25rem; }
+section:first-of-type { border-top: 0; }
+.section__head { max-width: var(--col); margin-bottom: 3rem; }
+.section__head h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-top: 0.625rem; }
+.section__head .intro { margin-top: 1.125rem; color: var(--color-text-muted); max-width: 42rem; font-size: 1.0625rem; }
+
+/* ---------- hero ---------- */
+.hero { padding-top: clamp(3rem, 8vh, 6rem); }
+.hero .kicker { margin-bottom: 1.5rem; }
+.hero .kicker .sep { margin: 0 0.5rem; opacity: 0.6; }
+.hero h1 {
+  font-size: clamp(2.9rem, 7vw, 5.25rem);
+  max-width: 15ch;
+}
+.hero .role {
+  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-weight: 700; letter-spacing: -0.015em; line-height: 1.25;
+  margin-top: 1.125rem;
+  /* gradient-text component rule: 135deg accent → pink */
+  background: linear-gradient(135deg, var(--color-accent), #ec4899);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero .lead {
+  margin-top: 1.75rem; max-width: 46rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  color: var(--color-text-muted);
+}
+.hero .lead strong { color: var(--color-text); font-weight: 600; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2.25rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-btn); font-weight: 600; font-size: 0.9375rem;
+  text-decoration: none; cursor: pointer; border: 0;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.btn svg { width: 16px; height: 16px; }
+.btn-primary { background: var(--color-accent); color: var(--btn-primary-text); }
+.btn-primary:hover { background: var(--btn-primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-btn); }
+.btn-outline {
+  border: 1.5px solid var(--color-accent); color: var(--color-accent);
+  background: transparent;
+}
+html.dark .btn-outline { color: var(--color-accent-light); }
+.btn-outline:hover { background: rgba(124, 58, 237, 0.08); transform: translateY(-2px); }
+
+.stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem; margin: 3.5rem 0 0; padding: 1.75rem 0 0;
+  border-top: 1px solid var(--color-border); max-width: var(--col);
+}
+@media (min-width: 48rem) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); order: 2; margin-top: 0.25rem; }
+.stats dd { margin: 0; order: 1; font-family: var(--font-mono); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; color: var(--color-text); }
+.stats dd em { font-style: normal; color: var(--color-accent); }
+html.dark .stats dd em { color: var(--color-accent-light); }
+
+/* ---------- case study rows ---------- */
+.cases { list-style: none; margin: 0; padding: 0; }
+.case {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--color-border);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.case:first-child { border-top: 0; padding-top: 0.5rem; }
+@media (min-width: 52rem) {
+  .case { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.5rem; }
+}
+.case__aside { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+.case__num { font-family: var(--font-mono); font-weight: 700; font-size: 0.9375rem; color: var(--color-accent); letter-spacing: 0.06em; }
+html.dark .case__num { color: var(--color-accent-light); }
+.status {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-text-muted);
+}
+.status::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none;
+  border: 1.5px solid var(--color-accent); background: transparent;
+}
+html.dark .status::before { border-color: var(--color-accent-light); }
+.status--live::before { background: var(--color-accent); }
+.status--oss::before { border-style: dashed; }
+.case__links { display: flex; flex-direction: column; gap: 0.25rem; }
+.case__links a {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em;
+  text-decoration: none; color: var(--link);
+  padding: 0.25rem 0; min-height: 28px;
+}
+.case__links a:hover { text-decoration: underline; }
+.case__links a svg { width: 12px; height: 12px; }
+.case__links .unavailable { color: var(--color-text-muted); font-style: italic; }
+
+.case h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.25rem; }
+.case__sub { margin-top: 0.25rem; }
+.case__flow {
+  margin-top: 1.5rem;
+  display: grid; gap: 1.125rem;
+}
+@media (min-width: 62rem) { .case__flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
+.case__flow dt .mono { font-weight: 700; }
+.case__flow dt .mono::before { content: counter(step) " "; counter-increment: step; }
+.case__flow { counter-reset: step; }
+.case__flow dd { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.65; }
+.case__flow dd .metric {
+  display: block; font-family: var(--font-mono); font-size: 0.8125rem;
+  color: var(--color-text); margin-top: 0.375rem; letter-spacing: 0.01em;
+}
+.case__flow dd .metric::before { content: "→ "; color: var(--color-accent); }
+html.dark .case__flow dd .metric::before { color: var(--color-accent-light); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.tag {
+  display: inline-block; padding: 0.25rem 0.75rem;
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em;
+  background: var(--color-accent-10); color: var(--tag-text);
+  border: 1px solid var(--color-accent-20); border-radius: var(--radius-tag);
+}
+
+/* archive index table */
+.archive { margin-top: 4rem; }
+.archive h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.archive .hint { color: var(--color-text-muted); font-size: 0.9375rem; margin-bottom: 1.5rem; }
+.archive table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.archive caption { text-align: left; }
+.archive th {
+  text-align: left; font-family: var(--font-mono); font-size: 0.6875rem;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted);
+  font-weight: 600; padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1.5px solid var(--color-text);
+}
+.archive td { padding: 0.875rem 1rem 0.875rem 0; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.archive td:first-child { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); width: 3.5rem; }
+.archive td .stack { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); }
+.archive .state { font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+.archive tr { transition: background-color 0.3s ease; }
+.archive tbody tr:hover { background: var(--color-accent-10); }
+@media (max-width: 46rem) {
+  .archive table, .archive thead, .archive tbody, .archive tr, .archive td, .archive th { display: block; width: 100%; }
+  .archive thead { position: absolute; left: -9999px; }
+  .archive tr { border-bottom: 1px solid var(--color-border); padding: 0.75rem 0; }
+  .archive td { border: 0; padding: 0.125rem 0; }
+  .archive td:first-child { width: auto; }
+}
+
+/* ---------- stack / skills ---------- */
+.stack__intro { max-width: 42rem; font-size: 1.0625rem; }
+.stack__grid { margin-top: 3rem; display: grid; gap: 3rem; }
+@media (min-width: 62rem) { .stack__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; } }
+.skillgroup h3 {
+  font-size: 1.0625rem; padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--color-text); margin-bottom: 1.25rem;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+}
+.skillgroup h3 .mono { font-size: 0.6875rem; white-space: nowrap; }
+.skill { display: grid; grid-template-columns: minmax(8.5rem, 40%) 1fr 3.25rem; align-items: center; gap: 0.875rem; padding: 0.4375rem 0; }
+.skill .name { font-size: 0.9375rem; }
+.skill .lv { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--color-text-muted); text-align: right; }
+.bar { height: 6px; border-radius: var(--radius-tag); background: var(--color-surface-2); overflow: hidden; }
+.bar i {
+  display: block; height: 100%; border-radius: var(--radius-tag);
+  background: linear-gradient(135deg, var(--color-accent), #ec4899); /* gradient-text rule applied to bars */
+}
+.skill--explore .bar { background: transparent; border: 1px dashed var(--color-text-muted); }
+.skill--explore .bar i { background: var(--color-text-muted); }
+.skill--explore .name { color: var(--color-text-muted); }
+.skill__note { margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-muted); }
+.skill__note code { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text); background: var(--color-surface-2); padding: 0.0625rem 0.5rem; border-left: 2px solid var(--color-accent); }
+
+/* ---------- trajectory / experience ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.tl {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem;
+  padding: 2.25rem 0; border-top: 1px solid var(--color-border);
+}
+.tl:first-child { border-top: 0; padding-top: 0.5rem; }
+@media (min-width: 52rem) { .tl { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.5rem; } }
+.tl__when { display: flex; flex-direction: column; gap: 0.25rem; }
+.tl__when .mono { text-transform: none; letter-spacing: 0.04em; }
+.tl h3 { font-size: 1.3125rem; }
+.tl .company { margin-top: 0.375rem; font-weight: 600; color: var(--color-text); font-size: 1rem; }
+.tl .where { margin-top: 0.125rem; }
+.tl ul { margin: 1rem 0 0; padding: 0; list-style: none; max-width: 46rem; }
+.tl ul li { position: relative; padding-left: 1.375rem; margin-bottom: 0.5rem; font-size: 0.9375rem; color: var(--color-text-muted); }
+.tl ul li::before {
+  content: "—"; position: absolute; left: 0;
+  font-family: var(--font-mono); color: var(--color-accent);
+}
+html.dark .tl ul li::before { color: var(--color-accent-light); }
+.tl ul li strong { color: var(--color-text); font-weight: 600; }
+
+/* ---------- contact ---------- */
+.contact__grid { display: grid; gap: 3rem; }
+@media (min-width: 62rem) { .contact__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 4rem; } }
+.services { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.services li {
+  padding: 0.75rem 0; border-bottom: 1px solid var(--color-border);
+  font-size: 0.9375rem; display: flex; gap: 0.75rem; align-items: baseline;
+}
+.services li .mono { font-size: 0.6875rem; color: var(--color-accent); }
+html.dark .services li .mono { color: var(--color-accent-light); }
+.channels { margin-top: 2.5rem; display: grid; gap: 0.25rem; }
+.channel {
+  display: flex; align-items: center; gap: 0.875rem;
+  padding: 0.75rem 0.875rem; margin: 0 -0.875rem; min-height: 44px;
+  border-radius: var(--radius-btn); text-decoration: none; color: var(--color-text);
+  transition: background-color 0.3s ease;
+}
+.channel:hover { background: var(--color-accent-10); }
+.channel svg { width: 18px; height: 18px; color: var(--color-text-muted); flex: none; }
+.channel:hover svg { color: var(--color-accent); }
+html.dark .channel:hover svg { color: var(--color-accent-light); }
+.channel .what { font-size: 0.9375rem; font-weight: 600; }
+.channel .addr { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); margin-left: auto; text-align: right; word-break: break-all; }
+@media (max-width: 40rem) { .channel .addr { display: none; } }
+
+.card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); padding: var(--pad-card);
+}
+form h3 { font-size: 1.25rem; }
+form .form-hint { margin-top: 0.375rem; font-size: 0.875rem; color: var(--color-text-muted); }
+.field { margin-top: 1.25rem; }
+.field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+.field .req { color: var(--color-accent); }
+html.dark .field .req { color: var(--color-accent-light); }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--color-text);
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn); padding: 0.75rem 1rem; min-height: 44px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.field textarea { resize: vertical; min-height: 7.5rem; }
+.field input::placeholder, .field textarea::placeholder { color: var(--color-text-muted); opacity: 0.9; }
+.field input:hover, .field textarea:hover { border-color: var(--color-accent-light); }
+.field input:focus, .field textarea:focus {
+  outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: transparent;
+}
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #ec4899; }
+/* system.md declares no danger color: error copy uses --color-text and a
+   shape cue ("! "), color only reinforces the #ec4899 gradient-rule border */
+.field .err { display: none; margin-top: 0.375rem; font-size: 0.8125rem; color: var(--color-text); font-weight: 600; }
+.field .err::before { content: "! "; font-family: var(--font-mono); color: #ec4899; font-weight: 700; }
+.field.is-invalid .err { display: block; }
+.field.is-invalid input, .field.is-invalid textarea { border-color: #ec4899; }
+#submit-btn { margin-top: 1.5rem; width: 100%; }
+#submit-btn[disabled] { opacity: 0.65; cursor: wait; }
+.spin { animation: spin 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.form-status { display: none; margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: var(--radius-btn); font-size: 0.9375rem; }
+.form-status[data-state="ok"] { display: block; background: var(--color-accent-10); border: 1px solid var(--color-accent-20); color: var(--color-text); }
+.form-status .mono { display: block; margin-bottom: 0.375rem; color: var(--color-accent); font-weight: 700; }
+html.dark .form-status .mono { color: var(--color-accent-light); }
+.form-note { margin-top: 1rem; font-size: 0.75rem; color: var(--color-text-muted); }
+.form-note code { font-family: var(--font-mono); }
+
+/* ---------- footer + WhatsApp float ---------- */
+.foot {
+  border-top: 1px solid var(--color-border);
+  padding: 2.5rem 0 6rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem;
+  align-items: baseline; justify-content: space-between;
+}
+.foot .mono { font-size: 0.6875rem; }
+.foot nav { display: flex; gap: 1.25rem; }
+.foot nav a { font-family: var(--font-mono); font-size: 0.75rem; text-decoration: none; color: var(--color-text-muted); }
+.foot nav a:hover { color: var(--link); text-decoration: underline; }
+
+.wa-float {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 55;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--color-wa);
+  /* glyph in light-mode --color-text value for AA contrast on #25d366 */
+  color: #0f172a;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-wa);
+  transition: transform var(--dur) var(--ease);
+}
+.wa-float:hover { transform: translateY(-4px); }
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float::after {
+  content: "Escríbeme por WhatsApp";
+  position: absolute; right: calc(100% + 0.75rem); top: 50%; transform: translateY(-50%);
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border); border-radius: var(--radius-btn);
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em;
+  padding: 0.5rem 0.75rem; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.wa-float:hover::after, .wa-float:focus-visible::after { opacity: 1; }
+@media (max-width: 46rem) { .wa-float::after { display: none; } }
+
+/* ---------- motion (system.md: fade-in / slide-up / reveal) ---------- */
+@keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.hero > * { animation: slideUp var(--dur) var(--ease) both; }
+.hero > *:nth-child(2) { animation-delay: 0.08s; }
+.hero > *:nth-child(3) { animation-delay: 0.16s; }
+.hero > *:nth-child(4) { animation-delay: 0.24s; }
+.hero > *:nth-child(5) { animation-delay: 0.32s; }
+.hero > *:nth-child(6) { animation-delay: 0.4s; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <a class="wordmark" href="#inicio"><b>CA·JR</b> Cesar Jaramillo</a>
+  <span class="spacer"></span>
+  <span class="loc mono" aria-hidden="true">Irapuato · Guanajuato · MX</span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="btn btn-outline" style="min-height:40px;padding:0.4rem 1rem;font-size:0.8125rem" href="/cv-es.pdf" download>CV (PDF)</a>
+</header>
+
+<div class="layout">
+  <aside class="rail">
+    <p class="mono rail__label" aria-hidden="true">Índice del portafolio</p>
+    <nav aria-label="Secciones del portafolio">
+      <ol>
+        <li><a href="#inicio" class="rail-link"><i>01</i>Inicio</a></li>
+        <li><a href="#proyectos" class="rail-link"><i>02</i>Casos de estudio</a></li>
+        <li><a href="#stack" class="rail-link"><i>03</i>Stack</a></li>
+        <li><a href="#trayectoria" class="rail-link"><i>04</i>Trayectoria</a></li>
+        <li><a href="#contacto" class="rail-link"><i>05</i>Contacto</a></li>
+      </ol>
+    </nav>
+    <div class="rail__note">
+      <span class="mono"><span class="dot" aria-hidden="true"></span>Disponible</span>
+      <p>Abierto a roles frontend y proyectos freelance. Respondo en menos de 24 h.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <!-- ================= 01 · HERO ================= -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <p class="kicker mono">Portafolio 2026<span class="sep" aria-hidden="true">/</span>Edición: casos de estudio<span class="sep" aria-hidden="true">/</span>Español</p>
+      <h1 id="hero-title">Cesar Alejandro Jaramillo&nbsp;Ramirez</h1>
+      <p class="role">Frontend Developer · Harness Engineering</p>
+      <p class="lead">Tres años construyendo <strong>sistemas web para el sector público</strong> y <strong>productos propios en vivo</strong> con Angular, Astro y TypeScript. Trabajo con harness engineering —skills, loops y agentes que multiplican mi alcance—, de juegos multijugador a herramientas de terminal en Go. Código limpio, arquitectura modular, aprendizaje en público.</p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="#proyectos">
+          Ver los casos de estudio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline" href="#contacto">Trabajemos juntos</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Años como dev</dt><dd>3<em>+</em></dd></div>
+        <div><dt>Años en TI</dt><dd>5<em>+</em></dd></div>
+        <div><dt>Proyectos completados</dt><dd>14<em>+</em></dd></div>
+        <div><dt>Tecnologías principales</dt><dd>8<em>+</em></dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= 02 · CASE STUDIES ================= -->
+    <section id="proyectos" aria-labelledby="proyectos-title">
+      <div class="section__head reveal">
+        <p class="mono">§ 02 — Proyectos seleccionados</p>
+        <h2 id="proyectos-title">Cinco casos, contados como caso: reto, stack y resultado verificable.</h2>
+        <p class="intro">Sin capturas inventadas ni métricas de fantasía: cada resultado es algo que puedo mostrar o explicar hoy. Los enlaces públicos van donde están.</p>
+      </div>
+
+      <ol class="cases">
+        <li class="case reveal">
+          <div class="case__aside">
+            <span class="case__num">C-01</span>
+            <span class="status status--live">En vivo</span>
+            <span class="case__links">
+              <a href="https://play.migthy.dev" rel="noopener">play.migthy.dev <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a href="https://github.com/Migthy-0/impostor" rel="noopener">Código fuente</a>
+            </span>
+          </div>
+          <div class="case__body">
+            <h3>Migthy Games</h3>
+            <p class="mono case__sub">Producto propio · plataforma de fiesta multijugador</p>
+            <dl class="case__flow">
+              <div><dt class="mono">El reto</dt><dd>Armar una fiesta sin que nadie instale nada: los jugadores necesitan entrar a un juego compartido desde el celular en segundos, sin cuentas ni fricción.</dd></div>
+              <div><dt class="mono">El enfoque</dt><dd>Astro + TypeScript para carga casi instantánea, Supabase para salas y sincronización en tiempo real, y un catálogo de juegos apoyado en Gemini.</dd></div>
+              <div><dt class="mono">El resultado</dt><dd>Producto publicado y jugable hoy.<span class="metric">3 juegos en vivo: Impostor, Subasta y Basta</span><span class="metric">salas en tiempo real, sincronizadas entre jugadores</span></dd></div>
+            </dl>
+            <div class="tags" aria-label="Tecnologías"><span class="tag">Astro</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Gemini</span><span class="tag">Tailwind CSS</span></div>
+          </div>
+        </li>
+
+        <li class="case reveal">
+          <div class="case__aside">
+            <span class="case__num">C-02</span>
+            <span class="status status--oss">Open source</span>
+            <span class="case__links">
+              <a href="https://github.com/Migthy-0/ports" rel="noopener">Repositorio</a>
+            </span>
+          </div>
+          <div class="case__body">
+            <h3>ports — TUI de puertos en Go</h3>
+            <p class="mono case__sub">Herramienta de terminal · binarios multiplataforma</p>
+            <dl class="case__flow">
+              <div><dt class="mono">El reto</dt><dd>Un puerto ocupado a media tarea es tiempo perdido: saber qué proceso escucha, de qué proyecto es y liberarlo sin salir de la terminal no era trivial.</dd></div>
+              <div><dt class="mono">El enfoque</dt><dd>Una TUI en Go que agrupa puertos por proyecto, termina procesos o contenedores y lanza el proyecto en el puerto elegido.</dd></div>
+              <div><dt class="mono">El resultado</dt><dd>Herramienta de uso diario, publicada como software libre.<span class="metric">binarios para Linux y Windows</span><span class="metric">i18n ES/EN · suite de tests incluida</span></dd></div>
+            </dl>
+            <div class="tags" aria-label="Tecnologías"><span class="tag">Go</span><span class="tag">TUI</span><span class="tag">CLI</span><span class="tag">Linux/Windows</span></div>
+          </div>
+        </li>
+
+        <li class="case reveal">
+          <div class="case__aside">
+            <span class="case__num">C-03</span>
+            <span class="status">Uso personal</span>
+            <span class="case__links"><span class="unavailable">Sin repositorio público</span></span>
+          </div>
+          <div class="case__body">
+            <h3>dev-TUI — gestor de editores</h3>
+            <p class="mono case__sub">TUI y CLI en Python · Fedora</p>
+            <dl class="case__flow">
+              <div><dt class="mono">El reto</dt><dd>Mantener al día Antigravity IDE y VS Code en Fedora era un ritual manual: bajar tarballs, comparar versiones y rezar para no romper el editor.</dd></div>
+              <div><dt class="mono">El enfoque</dt><dd>La app compara la versión instalada contra el último release, actualiza o reinstala desde el tarball oficial, muestra las notas del release y lanza el editor; VS Code se actualiza vía dnf5 consultando su repositorio.</dd></div>
+              <div><dt class="mono">El resultado</dt><dd>Un solo flujo para dos editores.<span class="metric">detección de versión + actualización guiada</span><span class="metric">notas de release dentro de la propia TUI</span></dd></div>
+            </dl>
+            <div class="tags" aria-label="Tecnologías"><span class="tag">Python</span><span class="tag">TUI</span><span class="tag">CLI</span><span class="tag">Fedora</span><span class="tag">dnf5</span></div>
+          </div>
+        </li>
+
+        <li class="case reveal">
+          <div class="case__aside">
+            <span class="case__num">C-04</span>
+            <span class="status status--oss">Open source</span>
+            <span class="case__links">
+              <a href="https://github.com/Migthy-0/pixel-sitcom-widget" rel="noopener">Repositorio</a>
+            </span>
+          </div>
+          <div class="case__body">
+            <h3>Sitcom Widget para Pixel</h3>
+            <p class="mono case__sub">App nativa Android · widget de pantalla de inicio</p>
+            <dl class="case__flow">
+              <div><dt class="mono">El reto</dt><dd>La pantalla de inicio de un Pixel es funcional pero muda. ¿Y si un widget pudiera devolverte el audio de tu sitcom favorito?</dd></div>
+              <div><dt class="mono">El enfoque</dt><dd>Widget nativo en Kotlin con Material You —se pinta con los colores del wallpaper— y risas de sitcom al tocarlo; el APK se construye solo con GitHub Actions.</dd></div>
+              <div><dt class="mono">El resultado</dt><dd>Primer paso documentado en Android.<span class="metric">APK generado en CI con cada push</span><span class="metric">Material You implementado a mano</span></dd></div>
+            </dl>
+            <div class="tags" aria-label="Tecnologías"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Material You</span><span class="tag">GitHub Actions</span></div>
+          </div>
+        </li>
+
+        <li class="case reveal">
+          <div class="case__aside">
+            <span class="case__num">C-05</span>
+            <span class="status">Sector público</span>
+            <span class="case__links"><span class="unavailable">Confidencial — sin enlaces</span></span>
+          </div>
+          <div class="case__body">
+            <h3>Autenticación con reconocimiento facial — Finanzas</h3>
+            <p class="mono case__sub">Sistema institucional sobre AWS</p>
+            <dl class="case__flow">
+              <div><dt class="mono">El reto</dt><dd>Una institución pública necesita verificar quién entra a sus sistemas sin contraseñas compartidas ni suplantaciones, con auditoría de accesos.</dd></div>
+              <div><dt class="mono">El enfoque</dt><dd>Plataforma de autenticación sobre AWS: inicio de sesión con reconocimiento facial, validación de identidad con OCR de la INE y gestión segura de accesos.</dd></div>
+              <div><dt class="mono">El resultado</dt><dd>Trabajo en producción para gobierno.<span class="metric">rostro + documento oficial como doble factor</span><span class="metric">detalles técnicos reservados por confidencialidad</span></dd></div>
+            </dl>
+            <div class="tags" aria-label="Tecnologías"><span class="tag">AWS</span><span class="tag">Reconocimiento facial</span><span class="tag">OCR</span></div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="archive reveal">
+        <h3>Del archivo</h3>
+        <p class="hint">Más proyectos que no caben como caso completo pero cuentan la misma historia.</p>
+        <table>
+          <caption class="mono" style="caption-side:bottom;padding-top:0.875rem">A = en vivo · C = código abierto · I = interno (sector público, sin enlace)</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Proyecto</th><th scope="col">Stack</th><th scope="col">Dónde está</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A-06</td>
+              <td><strong>Procuraduría Fiscal al Día</strong><br><span class="stack">Suscripción a boletines con login OAuth, roles, gráficas y analytics</span></td>
+              <td><span class="stack">Angular · TS · Firebase</span></td>
+              <td><span class="state"><a href="https://procuraduriafiscalaldia.guanajuato.gob.mx/#/landing" rel="noopener">En vivo ↗</a></span></td>
+            </tr>
+            <tr>
+              <td>I-07</td>
+              <td><strong>Sistema Administrativo Institucional</strong><br><span class="stack">Inventario, roles, dashboards y reportes PDF/Excel multi-módulo</span></td>
+              <td><span class="stack">Angular 17+ · NgZorro · Firebase</span></td>
+              <td><span class="state">Interno</span></td>
+            </tr>
+            <tr>
+              <td>I-08</td>
+              <td><strong>Sistema de Tickets — Holiday Inn</strong><br><span class="stack">Panel de tickets con métricas y tendencias semanales</span></td>
+              <td><span class="stack">Angular 17+ · NgZorro · Firebase</span></td>
+              <td><span class="state">Interno</span></td>
+            </tr>
+            <tr>
+              <td>A-09</td>
+              <td><strong>Generador de Códigos QR</strong><br><span class="stack">QR personalizables, temas persistentes y descarga en canvas HTML5</span></td>
+              <td><span class="stack">Astro · TS · Tailwind</span></td>
+              <td><span class="state">Demo local</span></td>
+            </tr>
+            <tr>
+              <td>A-10</td>
+              <td><strong>El Archivo Simpsons</strong><br><span class="stack">Explorador de personajes con la API oficial y validación Zod</span></td>
+              <td><span class="stack">Astro · Zod · Tailwind</span></td>
+              <td><span class="state">Demo local</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 03 · STACK ================= -->
+    <section id="stack" aria-labelledby="stack-title">
+      <div class="section__head reveal">
+        <p class="mono">§ 03 — Habilidades</p>
+        <h2 id="stack-title">Un stack honesto: lo que uso a diario y lo que estoy explorando.</h2>
+        <p class="stack__intro intro">Las barras reflejan uso profesional sostenido, no cursos terminados. Go, Kotlin y Supabase aparecen como lo que son: terreno que estoy ganando, con proyectos ya publicados en cada uno.</p>
+      </div>
+
+      <div class="stack__grid">
+        <div class="skillgroup reveal">
+          <h3>Frontend <span class="mono">núcleo diario</span></h3>
+          <div class="skill"><span class="name">Angular 17+ (Signals)</span><span class="bar" role="img" aria-label="Angular: 90 de 100"><i style="width:90%"></i></span><span class="lv">90</span></div>
+          <div class="skill"><span class="name">TypeScript</span><span class="bar" role="img" aria-label="TypeScript: 90 de 100"><i style="width:90%"></i></span><span class="lv">90</span></div>
+          <div class="skill"><span class="name">Tailwind CSS</span><span class="bar" role="img" aria-label="Tailwind CSS: 90 de 100"><i style="width:90%"></i></span><span class="lv">90</span></div>
+          <div class="skill"><span class="name">Astro</span><span class="bar" role="img" aria-label="Astro: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">JavaScript</span><span class="bar" role="img" aria-label="JavaScript: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">React</span><span class="bar" role="img" aria-label="React: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+          <div class="skill"><span class="name">Alpine.js</span><span class="bar" role="img" aria-label="Alpine.js: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+        </div>
+
+        <div class="skillgroup reveal">
+          <h3>Backend &amp; datos <span class="mono">donde el trabajo lo pidió</span></h3>
+          <div class="skill"><span class="name">REST APIs</span><span class="bar" role="img" aria-label="REST APIs: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">PHP / Laravel</span><span class="bar" role="img" aria-label="PHP y Laravel: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">Node.js</span><span class="bar" role="img" aria-label="Node.js: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+          <div class="skill"><span class="name">MySQL</span><span class="bar" role="img" aria-label="MySQL: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">Livewire</span><span class="bar" role="img" aria-label="Livewire: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+          <div class="skill"><span class="name">SQL Server</span><span class="bar" role="img" aria-label="SQL Server: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+          <div class="skill"><span class="name">WordPress</span><span class="bar" role="img" aria-label="WordPress: 75 de 100"><i style="width:75%"></i></span><span class="lv">75</span></div>
+        </div>
+
+        <div class="skillgroup reveal">
+          <h3>DevOps &amp; método <span class="mono">cómo entrego</span></h3>
+          <div class="skill"><span class="name">Git · GitHub · GitLab</span><span class="bar" role="img" aria-label="Git, GitHub, GitLab: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">Scrum / Kanban</span><span class="bar" role="img" aria-label="Scrum y Kanban: 85 de 100"><i style="width:85%"></i></span><span class="lv">85</span></div>
+          <div class="skill"><span class="name">Harness Engineering</span><span class="bar" role="img" aria-label="Harness Engineering: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+          <div class="skill"><span class="name">Firebase (OAuth)</span><span class="bar" role="img" aria-label="Firebase OAuth: 80 de 100"><i style="width:80%"></i></span><span class="lv">80</span></div>
+          <div class="skill"><span class="name">Google Analytics</span><span class="bar" role="img" aria-label="Google Analytics: 75 de 100"><i style="width:75%"></i></span><span class="lv">75</span></div>
+          <p class="skill__note">Harness engineering = construir <code>skills</code>, loops y agentes que se encargan del trabajo repetitivo, para dedicar las horas a decisiones de frontend.</p>
+        </div>
+
+        <div class="skillgroup reveal">
+          <h3>Explorando <span class="mono">en público, con releases</span></h3>
+          <div class="skill skill--explore"><span class="name">Go</span><span class="bar" role="img" aria-label="Go: 40 de 100, en exploración"><i style="width:40%"></i></span><span class="lv">40</span></div>
+          <div class="skill skill--explore"><span class="name">Supabase</span><span class="bar" role="img" aria-label="Supabase: 45 de 100, en exploración"><i style="width:45%"></i></span><span class="lv">45</span></div>
+          <div class="skill skill--explore"><span class="name">Kotlin</span><span class="bar" role="img" aria-label="Kotlin: 35 de 100, en exploración"><i style="width:35%"></i></span><span class="lv">35</span></div>
+          <p class="skill__note">Cada una ya tiene un proyecto detrás: <code>ports</code> (Go), <code>Migthy Games</code> (Supabase), <code>Sitcom Widget</code> (Kotlin).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 · TRAJECTORY ================= -->
+    <section id="trayectoria" aria-labelledby="trayectoria-title">
+      <div class="section__head reveal">
+        <p class="mono">§ 04 — Trayectoria</p>
+        <h2 id="trayectoria-title">De la infraestructura al frontend de producción gubernamental.</h2>
+        <p class="intro">Cinco años en TI que explican por qué diseño interfaces que tienen que sobrevivir a auditorías, horarios de nómina y usuarios que no piden explicaciones.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl reveal">
+          <div class="tl__when">
+            <span class="mono">Feb 2025 — Presente</span>
+            <span class="mono">Guanajuato, México</span>
+          </div>
+          <div>
+            <h3>Programador no SAP</h3>
+            <p class="company">Secretaría de Finanzas, Inversión y Administración</p>
+            <ul>
+              <li><strong>Sistemas web completos con enfoque frontend:</strong> Angular 17+ con Signals y Astro.</li>
+              <li>Autenticación OAuth, consumo de APIs REST y arquitecturas modulares.</li>
+              <li>Interfaces responsivas con Tailwind CSS y NgZorro.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl reveal">
+          <div class="tl__when">
+            <span class="mono">Sep 2023 — Ene 2025</span>
+            <span class="mono">Guanajuato, México</span>
+          </div>
+          <div>
+            <h3>Soporte Técnico / Full Stack Developer</h3>
+            <p class="company">Secretaría de Desarrollo Social y Humano</p>
+            <ul>
+              <li><strong>Sistema de asignación de vehículos desde cero</strong> con Laravel, Livewire y Alpine.js.</li>
+              <li>Mantenimiento correctivo y evolutivo de sistemas legacy en PHP 5 y Laravel 7.</li>
+              <li>Módulos personalizados en WordPress e integraciones con MySQL.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl reveal">
+          <div class="tl__when">
+            <span class="mono">Nov 2021 — Sep 2023</span>
+            <span class="mono">Guanajuato, México</span>
+          </div>
+          <div>
+            <h3>Especialista IT</h3>
+            <p class="company">Schnellecke Logistics</p>
+            <ul>
+              <li>Gestión de usuarios, redes y servicios mediante Active Directory.</li>
+              <li><strong>Soporte y mantenimiento de infraestructura en 7 sitios</strong> a nivel nacional.</li>
+              <li>Consultas y gestión de bases de datos en SQL Server.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= 05 · CONTACT ================= -->
+    <section id="contacto" aria-labelledby="contacto-title">
+      <div class="section__head reveal">
+        <p class="mono">§ 05 — Contacto</p>
+        <h2 id="contacto-title">¿Un sistema que entregar, una interfaz que rescatar, o una charla técnica?</h2>
+      </div>
+
+      <div class="contact__grid">
+        <div class="reveal">
+          <p class="mono" style="margin-bottom:0">Qué puedo hacer por ti</p>
+          <ul class="services">
+            <li><span class="mono">01</span>Desarrollo de aplicaciones web</li>
+            <li><span class="mono">02</span>Consultoría técnica</li>
+            <li><span class="mono">03</span>Code review y mentoring</li>
+            <li><span class="mono">04</span>Proyectos freelance</li>
+            <li><span class="mono">05</span>Oportunidades de trabajo</li>
+          </ul>
+
+          <p class="mono" style="margin-bottom:0">Canales directos</p>
+          <div class="channels">
+            <a class="channel" href="mailto:cesarjaramillormz@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <span class="what">Correo electrónico</span><span class="addr">cesarjaramillormz@gmail.com</span>
+            </a>
+            <a class="channel" href="https://wa.me/524622847901?text=Hola%20Cesar%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20contactarte." rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-4-1L3 20l1.3-5.2a8.1 8.1 0 0 1-1.1-4.3A8.4 8.4 0 0 1 11.7 2 8.4 8.4 0 0 1 21 10.3c0 .4 0 .8-.1 1.2Z"/></svg>
+              <span class="what">WhatsApp</span><span class="addr">+52 462 284 7901</span>
+            </a>
+            <a class="channel" href="https://www.linkedin.com/in/c-jaramillo-dev" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
+              <span class="what">LinkedIn</span><span class="addr">/in/c-jaramillo-dev</span>
+            </a>
+            <a class="channel" href="https://github.com/Migthy-0" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+              <span class="what">GitHub</span><span class="addr">@Migthy-0</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3>Escríbeme por el formulario</h3>
+          <p class="form-hint">Cuéntame el contexto y qué necesitas; contesto en menos de 24 h.</p>
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="f-name">Nombre <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre o empresa" required aria-required="true" />
+              <p class="err" id="e-name">Escribe tu nombre para saber con quién hablo.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required aria-required="true" />
+              <p class="err" id="e-email">Necesito un correo válido para responderte.</p>
+            </div>
+            <div class="field">
+              <label for="f-subject">Asunto</label>
+              <input id="f-subject" name="subject" type="text" placeholder="Proyecto Angular, consultoría, vacante…" />
+            </div>
+            <div class="field">
+              <label for="f-message">Mensaje <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="4" placeholder="Qué quieres construir, para cuándo y qué ya existe." required aria-required="true"></textarea>
+              <p class="err" id="e-message">Describe brevemente tu proyecto o propuesta.</p>
+            </div>
+            <button class="btn btn-primary" id="submit-btn" type="submit">
+              <span class="btn-label">Enviar mensaje</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Zm0 0L11 13"/></svg>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">Artboard de diseño: aquí el envío se simula. En el sitio real, el formulario entrega vía <code>Web3Forms</code> al mismo correo.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="mono">© 2026 Cesar Alejandro Jaramillo Ramirez · Irapuato, Guanajuato, México</span>
+      <nav aria-label="Redes">
+        <a href="https://github.com/Migthy-0" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/c-jaramillo-dev" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/C_jaramz" rel="noopener">X/Twitter</a>
+        <a href="/cv-es.pdf" download>CV</a>
+      </nav>
+    </footer>
+
+  </main>
+</div>
+
+<a class="wa-float" href="https://wa.me/524622847901?text=Hola%20Cesar%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20contactarte." rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13.6 13.6 0 0 1-6.1-5.1c-.7-1-1-2.1-1-3a3.4 3.4 0 0 1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l.9 2.2c.1.2 0 .5-.2.7l-.4.5c-.2.2-.3.4-.1.7a9.3 9.3 0 0 0 4 3.5c.3.1.5.1.7-.1l.6-.7c.2-.2.4-.3.7-.2l2.2 1c.3.2.4.3.4.5v.7Z"/></svg>
+</a>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- theme (dark tokens from design/system.md) ---- */
+  var toggle = document.getElementById("theme-toggle");
+  try {
+    if (localStorage.getItem("pm-theme") === "dark") { root.classList.add("dark"); toggle.setAttribute("aria-pressed", "true"); }
+  } catch (e) { /* storage unavailable in canvas context: default light (light-first direction) */ }
+  toggle.addEventListener("click", function () {
+    var dark = root.classList.toggle("dark");
+    toggle.setAttribute("aria-pressed", String(dark));
+    try { localStorage.setItem("pm-theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+
+  /* ---- scroll reveal (system.md .visible pattern) ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("visible"); });
+  } else {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("visible"); ro.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* ---- sticky index: scrollspy ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".rail-link"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  function setActive(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      if (on) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); }
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) so.observe(sec);
+    });
+  }
+  setActive("inicio");
+
+  /* ---- contact form: states (empty input errors → sending → success) ---- */
+  var form = document.getElementById("contact-form");
+  var btn = document.getElementById("submit-btn");
+  var status = document.getElementById("form-status");
+  var fields = [
+    { el: document.getElementById("f-name"), err: document.getElementById("e-name"), test: function (v) { return v.trim().length > 1; } },
+    { el: document.getElementById("f-email"), err: document.getElementById("e-email"), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+    { el: document.getElementById("f-message"), err: document.getElementById("e-message"), test: function (v) { return v.trim().length > 9; } }
+  ];
+  fields.forEach(function (f) {
+    f.el.addEventListener("input", function () {
+      if (f.el.getAttribute("aria-invalid") === "true" && f.test(f.el.value)) clearErr(f);
+    });
+  });
+  function setErr(f) {
+    f.el.setAttribute("aria-invalid", "true");
+    f.el.closest(".field").classList.add("is-invalid");
+    f.el.setAttribute("aria-describedby", f.err.id);
+  }
+  function clearErr(f) {
+    f.el.removeAttribute("aria-invalid");
+    f.el.closest(".field").classList.remove("is-invalid");
+    f.el.removeAttribute("aria-describedby");
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.style.display = "none";
+    status.textContent = "";
+    var firstBad = null;
+    fields.forEach(function (f) {
+      if (f.test(f.el.value)) { clearErr(f); } else { setErr(f); if (!firstBad) firstBad = f.el; }
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    btn.disabled = true;
+    btn.querySelector(".btn-label").textContent = "Enviando…";
+    btn.querySelector(".btn-icon").classList.add("spin");
+    setTimeout(function () {
+      btn.disabled = false;
+      btn.querySelector(".btn-label").textContent = "Enviar mensaje";
+      btn.querySelector(".btn-icon").classList.remove("spin");
+      status.innerHTML = '<span class="mono">Mensaje registrado</span>Gracias — en el sitio real esto llega a cesarjaramillormz@gmail.com v\u00eda Web3Forms y responde en menos de 24 h.';
+      status.setAttribute("data-state", "ok");
+      form.reset();
+    }, reduce ? 0 : 1200);
+  });
+})();
+</script>
+</body>
+</html>

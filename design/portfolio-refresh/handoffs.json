@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "02-terminal-harness.html",
+  "handoffs": {
+    "02-terminal-harness.html": {
+      "status": "in_progress",
+      "queued": false,
+      "sentAt": "2026-12-17T04:26:21.355Z",
+      "startedAt": "2026-12-17T04:27:11.411Z",
+      "implementedAt": null,
+      "feature": "odd/tasks/portfolio-refresh.md",
+      "note": "Implementing terminal/harness direction in the real Astro stack; wave 1 = shell/tokens/i18n, wave 2 = panes."
+    }
+  }
+}

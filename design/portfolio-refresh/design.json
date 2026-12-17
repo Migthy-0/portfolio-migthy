@@ -1,0 +1,28 @@
+{
+  "title": "Portfolio refresh — three improvement directions",
+  "brief": "Improve Cesar Jaramillo's Astro portfolio (Frontend Developer, Harness Engineering) for recruiters and clients: stronger hierarchy, honest real content, project tokens from src/styles/global.css. Three structurally different directions; implementation chosen later by the owner.",
+  "feature": "odd/tasks/portfolio-refresh.md",
+  "artboards": [
+    {
+      "file": "01-editorial-case-studies.html",
+      "title": "Editorial case studies",
+      "tradeoff": "Scannable, recruiter-first professionalism; less playful personality",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-terminal-harness.html",
+      "title": "Terminal / harness identity",
+      "tradeoff": "Memorable dev-native identity; weaker appeal to non-technical readers",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-material-bento.html",
+      "title": "Material bento evolution",
+      "tradeoff": "Brand continuity with current purple identity; less distinctive than terminal direction",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system — portfolio-migthy</title>
+<style>
+:root{--accent:#7c3aed;--accent-light:#a78bfa;--accent-10:rgba(124,58,237,.1);--accent-20:rgba(124,58,237,.2);--bg:#f8fafc;--surface:#fff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--pink:#ec4899;--wa:#25d366;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.dark{--bg:#0f0f14;--surface:#1a1a24;--surface-2:#22222f;--text:#f1f5f9;--muted:#94a3b8;--border:#2d2d3d}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);padding:48px;transition:background-color .3s ease,color .3s ease}
+h1{font-size:32px;margin:0 0 8px}h2{font-size:20px;margin:40px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.sw{width:150px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sw .chip{height:64px}.sw .meta{padding:8px 10px;font-family:var(--mono);font-size:11px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s}
+.card:hover{border-color:var(--accent-light);transform:translateY(-4px);box-shadow:0 12px 40px -10px rgba(124,58,237,.15)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:500;border:none;cursor:pointer;font-size:14px}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:#5b21b6;transform:translateY(-2px);box-shadow:0 8px 24px -8px rgba(124,58,237,.5)}
+.btn-o{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}.btn-o:hover{background:rgba(124,58,237,.08)}
+.tag{display:inline-flex;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;background:var(--accent-10);color:var(--accent-light);border:1px solid var(--accent-20)}
+.grad{background:linear-gradient(135deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;font-size:40px}
+.input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:14px}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-10)}
+.mono{font-family:var(--mono)}
+.toggle{position:fixed;top:16px;right:16px}
+.type div{margin:6px 0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<button class="btn btn-o toggle" onclick="document.body.classList.toggle('dark')">Light / Dark</button>
+<h1>Design system · portfolio-migthy</h1>
+<p class="sub">Synced from src/styles/global.css — tokens, components and motion of the live site.</p>
+<h2>Colors · light</h2>
+<div class="row" id="light"></div>
+<h2>Colors · dark</h2>
+<div class="row" id="dark"></div>
+<h2>Typography</h2>
+<div class="type"><div class="grad">Cesar Jaramillo</div><div style="font-size:36px;font-weight:700">Section title 3xl–4xl</div><div style="font-size:16px;color:var(--muted)">Subtitle / body base — muted secondary text</div><div class="mono" style="font-size:12px">JetBrains Mono role: tags, terminal accents, metadata</div></div>
+<h2>Components</h2>
+<div class="row" style="align-items:flex-start">
+<div class="card" style="width:280px"><strong>Card</strong><p style="color:var(--muted);font-size:14px">surface + border + rounded-2xl + p-6; hover lift and accent border.</p><span class="tag">Angular</span> <span class="tag">Astro</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><button class="btn btn-p">Contáctame →</button><button class="btn btn-o">Ver CV ↗</button><input class="input" placeholder="tu@email.com" aria-label="email example"></div>
+</div>
+<h2>Motion</h2>
+<p class="sub">fade/slide 0.6s ease · float 6s ±12px · blink 1.2s step-end · reveal on scroll · theme 0.3s. Artboards honor prefers-reduced-motion.</p>
+<script>
+const L=[["accent","#7c3aed"],["accent-light","#a78bfa"],["bg","#f8fafc"],["surface","#ffffff"],["surface-2","#f1f5f9"],["text","#0f172a"],["muted","#64748b"],["border","#e2e8f0"],["pink","#ec4899"],["wa","#25d366"]];
+const D=[["bg","#0f0f14"],["surface","#1a1a24"],["surface-2","#22222f"],["text","#f1f5f9"],["muted","#94a3b8"],["border","#2d2d3d"]];
+function paint(id,arr){document.getElementById(id).innerHTML=arr.map(([n,v])=>'<div class="sw"><div class="chip" style="background:'+v+'"></div><div class="meta">'+n+'<br>'+v+'</div></div>').join("")}
+paint("light",L);paint("dark",D);
+</script></body></html>
