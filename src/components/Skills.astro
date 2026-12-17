@@ -40,26 +40,28 @@ const isExplorando = (group: { items: { level: number }[] }) =>
                 <span class="dot"></span>
                 <span class="path">[{slug(group.category)}]</span>
               </div>
-              <h3>{group.category}</h3>
-              {explor && <p class="cat-note">{s.pane.explorandoNote}</p>}
-              <ul class="skill-list">
-                {group.items.map((sk) => {
-                  const filled = Math.floor(sk.level / (100 / BAR_CELLS));
-                  return (
-                    <li>
-                      <span class="skill-name">{sk.name}</span>
-                      <span class="skill-pct">{sk.level}%</span>
-                      <span
-                        class:list={["skill-blocks", explor && "explorando"]}
-                        aria-hidden="true"
-                      >
-                        {"▓".repeat(filled)}
-                        <span class="off">{"░".repeat(BAR_CELLS - filled)}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div class="pane-body">
+                <h3>{group.category}</h3>
+                {explor && <p class="cat-note">{s.pane.explorandoNote}</p>}
+                <ul class="skill-list">
+                  {group.items.map((sk) => {
+                    const filled = Math.floor(sk.level / (100 / BAR_CELLS));
+                    return (
+                      <li>
+                        <span class="skill-name">{sk.name}</span>
+                        <span class="skill-pct">{sk.level}%</span>
+                        <span
+                          class:list={["skill-blocks", explor && "explorando"]}
+                          aria-hidden="true"
+                        >
+                          {"▓".repeat(filled)}
+                          <span class="off">{"░".repeat(BAR_CELLS - filled)}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
           );
         })
@@ -82,25 +84,32 @@ const isExplorando = (group: { items: { level: number }[] }) =>
     align-items: stretch;
   }
 
+  /* Shell contract: .pane-body supplies the padding (same rhythm as every
+     other pane); the body is a flex column so the list fills the row. */
+  .skill-pane .pane-body {
+    display: flex;
+    flex-direction: column;
+  }
+
   .skill-pane h3 {
     font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 700;
     color: var(--color-text);
-    padding: 1rem 1.25rem 0.25rem;
+    padding: 0 0 0.25rem;
   }
 
   /* Explorando category note (artboard 02 .skill-pane .cat-note) */
   .skill-pane .cat-note {
     font-size: 0.72rem;
     color: var(--color-text-muted);
-    padding: 0 1.25rem 0.5rem;
+    padding: 0 0 0.5rem;
   }
 
   .skill-list {
     flex: 1; /* fills the stretched row so panes share the bottom edge */
     list-style: none;
-    padding: 0.5rem 1.25rem 1.25rem;
+    padding: 0.5rem 0 0;
     margin: 0;
   }
 

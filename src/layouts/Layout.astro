@@ -101,6 +101,17 @@ const tabs = [
       }
     </script>
 
+    <!-- No-JS fallback: scroll-reveal must never hide content without JS -->
+    <noscript>
+      <style>
+        .reveal,
+        .reveal-left {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+
     <!-- Vercel Web Analytics -->
     <Analytics />
   </head>
@@ -129,6 +140,15 @@ const tabs = [
             ))
           }
         </nav>
+        <a
+          class="term-icon-btn lang-switch"
+          href={alternatePath}
+          hreflang={alternateLang}
+          aria-label={t.lang.switcherLabel}
+          title={t.lang.switcherLabel}
+        >
+          {t.lang.switcher}
+        </a>
         <button
           id="term-theme-toggle"
           class="term-icon-btn"
@@ -142,7 +162,7 @@ const tabs = [
       </div>
     </header>
 
-    <div id="main-content">
+    <div id="main-content" tabindex="-1">
       <slot />
     </div>
 

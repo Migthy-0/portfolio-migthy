@@ -26,12 +26,20 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
       <div class="pane reveal">
         <div class="pane-bar" aria-hidden="true">
           <span class="dot"></span>
-          <span class="path">{s.pane.message} — {s.pane.unsaved}</span>
+          <span
+            class="path"
+            id="message-path"
+            data-path={s.pane.message}
+            data-unsaved={s.pane.unsaved}
+            data-saved={s.pane.saved}>{s.pane.message} — {s.pane.unsaved}</span>
         </div>
         <div class="pane-body">
           <form
             id="contact-form"
+            novalidate
             data-required-msg={t.contact.formRequired}
+            data-invalid-msg={t.contact.formInvalidEmail}
+            data-check-msg={t.contact.formCheckFields}
             data-success={`${t.contact.toastSuccessTitle} — ${t.contact.toastSuccessMsg}`}
             data-error={`${t.contact.toastErrorTitle} — ${t.contact.toastErrorMsg}`}
           >
@@ -51,8 +59,10 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
                 name="name"
                 required
                 autocomplete="name"
+                aria-describedby="name-error"
                 class="form-input"
               />
+              <p class="field-error" id="name-error" hidden></p>
             </div>
 
             <div class="field">
@@ -67,8 +77,10 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
                 name="email"
                 required
                 autocomplete="email"
+                aria-describedby="email-error"
                 class="form-input"
               />
+              <p class="field-error" id="email-error" hidden></p>
             </div>
 
             <div class="field">
@@ -82,7 +94,14 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
                 <span class="req" aria-hidden="true">*</span>
                 <span class="sr-only">{t.contact.formRequired}</span>
               </label>
-              <textarea id="message" name="message" rows="4" required class="form-input"></textarea>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                aria-describedby="message-error"
+                class="form-input"></textarea>
+              <p class="field-error" id="message-error" hidden></p>
             </div>
 
             <button type="submit" id="submit-btn" class="btn-primary w-full justify-center">
@@ -194,6 +213,23 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
   .field textarea {
     min-height: 8.5rem;
     resize: vertical;
+  }
+
+  /* Themed inline validation: replaces the browser-native bubble so the
+     editor pane never breaks the terminal look. */
+  .field-error {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-error);
+    margin-top: 0.35rem;
+  }
+
+  .field .form-input[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .field .form-input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px var(--color-error-10);
   }
 
   .btn-primary .prompt {
@@ -358,6 +394,35 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
 
     const successText = contactForm.dataset.success || "";
     const errorText = contactForm.dataset.error || "";
+    const requiredMsg = contactForm.dataset.requiredMsg || "This field is required";
+    const invalidEmailMsg = contactForm.dataset.invalidMsg || "Enter a valid email";
+    const checkMsg = contactForm.dataset.checkMsg || requiredMsg;
+    const pathEl = document.getElementById("message-path");
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setPath(saved) {
+      if (!pathEl) return;
+      const d = pathEl.dataset;
+      pathEl.textContent = d.path + " — " + (saved ? d.saved : d.unsaved);
+    }
+
+    function setError(field, msg) {
+      const node = document.getElementById(field.id + "-error");
+      if (node) {
+        node.textContent = "error: " + msg;
+        node.hidden = false;
+      }
+      field.setAttribute("aria-invalid", "true");
+    }
+
+    function clearError(field) {
+      const node = document.getElementById(field.id + "-error");
+      if (node) {
+        node.textContent = "";
+        node.hidden = true;
+      }
+      field.removeAttribute("aria-invalid");
+    }
 
     function setStatus(text, ok) {
       if (!statusEl) return;
@@ -365,29 +430,41 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
       statusEl.classList.toggle("ok", !!ok);
     }
 
-    // Typing in a field clears its custom validity (shipped behavior).
-    for (const fieldName of ["name", "email", "message"]) {
+    // Typing clears that field's error and returns the pane to "unsaved".
+    for (const fieldName of ["name", "email", "subject", "message"]) {
       const field = contactForm.elements.namedItem(fieldName);
-      if (field) field.addEventListener("input", () => field.setCustomValidity(""));
+      if (field)
+        field.addEventListener("input", () => {
+          clearError(field);
+          setPath(false);
+        });
     }
 
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("");
 
-      // ── e153295 guard: trim + setCustomValidity + reportValidity BEFORE any fetch ──
-      const requiredMsg = contactForm.dataset.requiredMsg || "This field is required";
+      // ── e153295 guard kept: trim + reject BEFORE any fetch. Validation is
+      // themed inline (novalidate on the form) instead of native bubbles. ──
+      let firstInvalid = null;
       for (const fieldName of ["name", "email", "message"]) {
         const field = contactForm.elements.namedItem(fieldName);
         if (!field) continue;
         field.value = field.value.trim();
         if (!field.value) {
-          field.setCustomValidity(requiredMsg);
-          field.reportValidity();
-          setStatus("// " + requiredMsg, false);
-          return;
+          setError(field, requiredMsg);
+          firstInvalid ||= field;
+        } else if (fieldName === "email" && !EMAIL_RE.test(field.value)) {
+          setError(field, invalidEmailMsg);
+          firstInvalid ||= field;
+        } else {
+          clearError(field);
         }
-        field.setCustomValidity("");
+      }
+      if (firstInvalid) {
+        setStatus("// " + checkMsg, false);
+        firstInvalid.focus();
+        return;
       }
 
       if (submitBtn) submitBtn.disabled = true;
@@ -407,6 +484,7 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
         if (result.success) {
           setStatus("// " + successText, true);
           contactForm.reset();
+          setPath(true);
         } else {
           setStatus("// " + errorText, false);
         }

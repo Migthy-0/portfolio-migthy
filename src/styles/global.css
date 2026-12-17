@@ -93,6 +93,8 @@
     --color-text: #f1f5f9;
     --color-text-muted: #94a3b8;
     --color-border: #2d2d3d;
+    --color-error: #f87171;
+    --color-error-10: rgba(248, 113, 113, 0.12);
 
     /* Texture: --color-border with alpha modulation only (no new colors) */
     --texture-grid: color-mix(in srgb, var(--color-border) 35%, transparent);
@@ -117,6 +119,9 @@
     --color-text: #0f172a;
     --color-text-muted: #64748b;
     --color-border: #e2e8f0;
+    --color-accent-light: #7c3aed;
+    --color-error: #dc2626;
+    --color-error-10: rgba(220, 38, 38, 0.1);
   }
 
   /* Legacy compat: Header.astro still toggles .dark until wave 2 removes it;
@@ -130,6 +135,8 @@
     --color-text: #f1f5f9;
     --color-text-muted: #94a3b8;
     --color-border: #2d2d3d;
+    --color-error: #f87171;
+    --color-error-10: rgba(248, 113, 113, 0.12);
   }
 
   * {
@@ -686,8 +693,8 @@ nav.tabs::-webkit-scrollbar {
 
 .term-icon-btn {
   flex: none;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-btn);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface-2);
@@ -707,6 +714,15 @@ nav.tabs::-webkit-scrollbar {
 .term-icon-btn:hover {
   border-color: var(--color-accent-20);
   transform: translateY(-1px);
+}
+
+/* Language switcher reuses the icon-button tile; the label is the target
+   language code (EN on ES pages, ES on EN pages). */
+.term-icon-btn.lang-switch {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
 }
 
 /* The legacy fixed Header component still renders on index pages until wave 2
@@ -958,7 +974,7 @@ dialog.help-backdrop:not([open]) {
     mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.5rem), transparent 100%);
   }
   .tab-link {
-    padding: 0.4rem 0.5rem;
+    padding: 0.8rem 0.5rem;
     scroll-snap-align: start;
   }
 

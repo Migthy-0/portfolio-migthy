@@ -1,16 +1,15 @@
+function reveal(el: Element) {
+  el.classList.add("visible");
+  el.querySelectorAll<HTMLElement>(".skill-bar-fill[data-level]").forEach((bar) => {
+    bar.style.width = bar.dataset.level + "%";
+  });
+}
+
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-
-        const bars = entry.target.querySelectorAll<HTMLElement>(
-          ".skill-bar-fill[data-level]"
-        );
-        bars.forEach((el) => {
-          el.style.width = el.dataset.level + "%";
-        });
-
+        reveal(entry.target);
         observer.unobserve(entry.target);
       }
     });
@@ -20,6 +19,17 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal, .reveal-left").forEach((el) => {
   observer.observe(el);
+});
+
+// Keyboard/AT focus must never land on invisible content: reveal the pane
+// that receives focus even before it scrolls into view.
+document.addEventListener("focusin", (e) => {
+  if (!(e.target instanceof Element)) return;
+  const pane = e.target.closest(".reveal, .reveal-left");
+  if (pane && !pane.classList.contains("visible")) {
+    reveal(pane);
+    observer.unobserve(pane);
+  }
 });
 
 const sections = document.querySelectorAll<HTMLElement>("section[id]");
