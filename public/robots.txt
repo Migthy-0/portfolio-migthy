@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://migthy.dev/sitemap-index.xml
+Sitemap: https://migthy.dev/sitemap-0.xml
