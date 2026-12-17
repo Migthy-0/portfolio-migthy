@@ -46,13 +46,14 @@ const profileRows: Array<{ key: string; value?: string; slot?: "location" | "ema
         </div>
       </div>
 
-      <!-- perfil.toml pane -->
+      <!-- perfil.toml pane: body distributes its rows so the pane shares the
+           README pane's bottom edge (symmetry system) -->
       <div class="pane reveal">
         <div class="pane-bar" aria-hidden="true">
           <span class="dot"></span>
           <span class="path">{s.pane.profile}</span>
         </div>
-        <div class="pane-body">
+        <div class="pane-body profile-body">
           <table class="kv">
             <caption>{s.pane.profile}</caption>
             <tbody>
@@ -88,7 +89,18 @@ const profileRows: Array<{ key: string; value?: string; slot?: "location" | "ema
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 1.5rem;
-    align-items: start;
+    /* symmetry system: paired panes share the row bottom edge */
+    align-items: stretch;
+  }
+  /* perfil.toml body distributes its rows across the pane height so the
+     shorter pane fills to the README pane's bottom edge (terminal buffer
+     between config lines, no invented colors) */
+  .profile-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .profile-body .kv {
+    flex: 1;
   }
   .prose {
     color: var(--color-text-muted);

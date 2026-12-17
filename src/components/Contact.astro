@@ -21,7 +21,7 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
     </div>
     <p class="section-note">{t.contact.subtitle}</p>
 
-    <div class="grid md:grid-cols-[1.3fr_1fr] gap-6 items-start">
+    <div class="grid md:grid-cols-[1.3fr_1fr] gap-6 items-stretch">
       <!-- Left: editor pane with the message form -->
       <div class="pane reveal">
         <div class="pane-bar" aria-hidden="true">
@@ -104,9 +104,11 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
         </div>
       </div>
 
-      <!-- Right: channels + services tiles -->
-      <div class="reveal">
-        <div class="pane">
+      <!-- Right column (symmetry system): channels pane + services pane
+           stacked with flex fill so the column shares the form pane's
+           bottom edge -->
+      <div class="contact-col reveal">
+        <div class="pane channels-pane">
           <div class="pane-bar" aria-hidden="true">
             <span class="dot"></span>
             <span class="path">{s.pane.channels}</span>
@@ -143,6 +145,18 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
               </li>
             </ul>
 
+            <!-- buffer tail absorbs the leftover column height -->
+            <div class="buffer-lines" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- services moved to its own pane (language-neutral bar path) -->
+        <div class="pane services-pane">
+          <div class="pane-bar" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="path">~/portfolio/services.md</span>
+          </div>
+          <div class="pane-body">
             <div class="services">
               <h3>{t.contact.help}</h3>
               <ul>
@@ -271,11 +285,26 @@ const linkedinLabel = personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "");
     color: var(--color-accent);
   }
 
-  /* Services tile */
-  .services {
-    margin-top: 1.25rem;
+  /* Right column (symmetry system): stacked panes flex-fill to the form
+     pane's bottom edge; the channels body lets the buffer tail absorb the
+     leftover. */
+  .contact-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 0;
   }
 
+  .channels-pane {
+    flex: 1 1 auto;
+  }
+
+  .channels-pane .pane-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Services tile (own pane) */
   .services h3 {
     font-size: 0.8rem;
     color: var(--color-text-muted);

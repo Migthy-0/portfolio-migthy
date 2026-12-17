@@ -72,12 +72,14 @@ const isExplorando = (group: { items: { level: number }[] }) =>
   /* Skills — config output with block-char bars
      (design/portfolio-refresh/02-terminal-harness.html).
      Class is .skill-blocks, not .skill-bar: global.css already owns
-     .skill-bar for the legacy pill progress bar and would clip these glyphs. */
+     .skill-bar for the legacy pill progress bar and would clip these glyphs.
+     Symmetry system: rows stretch; .pane is a flex column (global) and the
+     list fills, so panes in the same row share the bottom edge. */
   .skills-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
-    align-items: start;
+    align-items: stretch;
   }
 
   .skill-pane h3 {
@@ -96,6 +98,7 @@ const isExplorando = (group: { items: { level: number }[] }) =>
   }
 
   .skill-list {
+    flex: 1; /* fills the stretched row so panes share the bottom edge */
     list-style: none;
     padding: 0.5rem 1.25rem 1.25rem;
     margin: 0;

@@ -269,8 +269,14 @@
     margin-bottom: 2rem;
   }
 
-  /* TUI pane (wave 2 shell contract: .pane > .pane-bar + .pane-body) */
+  /* TUI pane (wave 2 shell contract: .pane > .pane-bar + .pane-body).
+   * Symmetry system (T4h): panes are flex columns and their body grows, so a
+   * pane stretched inside an align-items:stretch paired grid always shares
+   * the row's bottom edge; the surplus inside the shorter pane stays empty
+   * terminal buffer. Paired grids set align-items: stretch. */
   .pane {
+    display: flex;
+    flex-direction: column;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -304,7 +310,25 @@
   }
 
   .pane-body {
+    flex: 1;
+    min-height: 0;
     padding: 1.5rem;
+  }
+
+  /* Terminal buffer: faint empty-line marks that fill leftover height in a
+     shorter paired pane (vim ~ lines). Colors come only from --texture-grid
+     (an alpha modulation of --color-border) — no invented colors. */
+  .buffer-lines {
+    flex: 1 1 auto;
+    min-height: 0; /* never adds height itself — only absorbs leftover */
+    margin-top: 0.75rem;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(1.35em - 1px),
+      var(--texture-grid) calc(1.35em - 1px) 1.35em
+    );
+    background-repeat: no-repeat;
+    background-size: 42% 100%;
   }
 
   /* status chip (wave 2: live/private/etc.) */
@@ -933,6 +957,7 @@ dialog.help-backdrop:not([open]) {
   .statusbar,
   .skip-link,
   .wa-float,
+  .buffer-lines,
   dialog.help-backdrop {
     display: none !important;
   }
