@@ -3,13 +3,14 @@
   "chosen": "02-terminal-harness.html",
   "handoffs": {
     "02-terminal-harness.html": {
-      "status": "in_progress",
+      "status": "implemented",
       "queued": false,
       "sentAt": "2026-12-17T04:26:21.355Z",
       "startedAt": "2026-12-17T04:27:11.411Z",
-      "implementedAt": null,
+      "implementedAt": "2026-12-17T04:46:36.228Z",
       "feature": "odd/tasks/portfolio-refresh.md",
-      "note": "Implementing terminal/harness direction in the real Astro stack; wave 1 = shell/tokens/i18n, wave 2 = panes."
+      "note": "Terminal/harness direction implemented in the real Astro stack: 6 work-unit commits, build 4 pages, screenshots 1080/1280/1440 verified, SELECT mode 10/10 deterministic, contact validation 22/22 preserved.",
+      "previewUrl": "http://localhost:4322/"
     }
   }
 }
