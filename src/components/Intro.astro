@@ -23,20 +23,51 @@ const photoPath = `${s.homePath}/hero.jpg`;
             <span class="prompt">$</span> <span class="cmd">{s.prompts.intro}</span>
           </p>
 
-          <p class="term-out hero-greeting">{t.intro.greeting}</p>
-          <h1 class="hero-name">{personalInfo.name}</h1>
-
-          <p
-            class="role-line"
-            aria-label={typingWords.join(". ") + "."}
-          >
-            <span
-              id="hero-role"
+          <!-- Mobile hero: avatar + greeting/name/role in one compact row.
+               On desktop the avatar is hidden and the text stacks exactly as
+               before; the full photo lives in the right column (hero-col). -->
+          <div class="hero-avatar-row">
+            <img
+              src="/images/hero.jpg"
+              alt=""
               aria-hidden="true"
-              data-words={JSON.stringify(typingWords)}
-            >{typingWords[0]}</span
-            ><span class="caret animate-blink" aria-hidden="true">▊</span>
-          </p>
+              width="80"
+              height="80"
+              loading="lazy"
+              decoding="async"
+              class="hero-avatar"
+            />
+            <div class="hero-avatar-text">
+              <p class="term-out hero-greeting">{t.intro.greeting}</p>
+              <h1 class="hero-name">{personalInfo.name}</h1>
+
+              <p
+                class="role-line"
+                aria-label={typingWords.join(". ") + "."}
+              >
+                <span
+                  id="hero-role"
+                  aria-hidden="true"
+                  data-words={JSON.stringify(typingWords)}
+                >{typingWords[0]}</span
+                ><span class="caret animate-blink" aria-hidden="true">▊</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Compact in-pane stats (mobile). Single accessible stats list
+               below 820px: the desktop .hero-col (photo + stats panes) is
+               display:none there, so stats are read exactly once. -->
+          <div class="hero-stats-inline" role="list" aria-label={t.experience.title}>
+            {
+              aboutStats.map((stat) => (
+                <div class="stat-chip" role="listitem">
+                  <b>{stat.value}</b>
+                  <span>{stat.label}</span>
+                </div>
+              ))
+            }
+          </div>
 
           <p class="term-out">
             {t.about.location}: {personalInfo.location} · {t.intro.available}
@@ -194,6 +225,18 @@ const photoPath = `${s.homePath}/hero.jpg`;
     display: inline-block;
     color: var(--color-accent-light);
   }
+  /* Mobile-only hero additions (hidden on desktop; desktop keeps the full
+     photo pane + stats pane in the right column). The avatar is decorative
+     (aria-hidden in markup) so the h1 stays the single accessible name. */
+  .hero-avatar-row {
+    display: block;
+  }
+  .hero-avatar {
+    display: none;
+  }
+  .hero-stats-inline {
+    display: none;
+  }
   .hero-bio {
     color: var(--color-text-muted);
     max-width: 46rem;
@@ -281,17 +324,67 @@ const photoPath = `${s.homePath}/hero.jpg`;
     .hero-pane .hero-body {
       padding: 1.25rem;
     }
-    /* stacked: no shared row height, so the photo returns to a fixed ratio.
-       Mobile owner feedback: hero.jpg is 929x1393 (2:3 portrait); the old
-       16/10 band cropped the face to a forehead strip. 2/3 == source ratio,
-       so object-fit cover + object-position top crop nothing on mobile. */
-    .photo-pane {
-      flex: none;
+    /* Mobile hero: ONE compact session pane. The desktop photo + stats
+       column is hidden entirely (no full-height 2:3 ego wall, no separate
+       stats.toml pane); the avatar + inline stats above carry the identity
+       and numbers instead. */
+    .hero-col {
+      display: none;
     }
-    .photo-body {
+    .hero-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .hero-avatar {
+      display: block;
+      width: 5rem; /* 80px (spec: 64–96px) */
+      height: 5rem;
       flex: none;
-      min-height: 0;
-      aspect-ratio: 2 / 3;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid var(--color-accent);
+    }
+    .hero-avatar-text {
+      min-width: 0;
+    }
+    /* compact name in the row, per spec (~1.6–2rem) */
+    .hero-name {
+      font-size: clamp(1.6rem, 6vw, 2rem);
+      line-height: 1.1;
+      margin: 0.25rem 0 0.15rem;
+    }
+    .hero-stats-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      row-gap: 0.4rem;
+      margin: 0.9rem 0 0.5rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      background-color: var(--color-surface-2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .stat-chip + .stat-chip::before {
+      content: "·";
+      margin: 0 0.6rem;
+      color: var(--color-text-muted);
+    }
+    .stat-chip b {
+      color: var(--color-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
     }
     /* 360px audit: the role note must be able to wrap under the icons
        instead of being clipped by the pane's overflow:hidden */
