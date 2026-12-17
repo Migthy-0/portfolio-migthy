@@ -13,6 +13,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@lucide/astro": "1.0.0-rc.0",
     "@tailwindcss/vite": "^4.2.2",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^6.0.7",
     "sharp": "^0.34.5",
     "tailwind-animations": "^1.0.1",

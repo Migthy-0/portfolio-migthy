@@ -1,5 +1,6 @@
 ---
 import WAButton from "@/components/WAButton.astro";
+import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import { siteUrl, ogImage, author, jsonLd } from "../data/seo.ts";
 import { getLang, getAlternatePath } from "../i18n/utils";
@@ -81,6 +82,9 @@ const ogLocale = lang === "en" ? "en_US" : "es_MX";
         document.documentElement.classList.add("dark");
       }
     </script>
+
+    <!-- Vercel Web Analytics -->
+    <Analytics />
   </head>
   <body>
     <slot />
