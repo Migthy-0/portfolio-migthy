@@ -756,6 +756,9 @@ nav.tabs::-webkit-scrollbar {
   color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
+  /* flex auto-minimum would keep this at its full content width and push
+     the right-side hints past the viewport (mobile "at…" clip) */
+  min-width: 0;
 }
 
 .statusbar .hints {
@@ -913,11 +916,68 @@ dialog.help-backdrop:not([open]) {
   .statusbar .hints span.opt {
     display: none;
   }
+  /* Stacked mobile layout has no shared row height, so the terminal buffer
+     tail never absorbs anything — it only adds margin + faint line ghosts
+     (owner feedback). Hiding it also removes its margin (display:none),
+     collapsing the dead space under the hero session and contact channels
+     panes. */
+  .buffer-lines {
+    display: none;
+  }
 }
 
+/* Path stays visible on phones but ellipsizes (base rule above); the bar
+   itself tightens so mode chip + help button fit 360px. Replaces the old
+   hide-the-path rule, which left #status-path no chance to ellipsize. */
 @media (max-width: 560px) {
-  .statusbar .where {
+  .statusbar {
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Mobile shell (owner feedback, Pixel 9 412x924): tabs and status bar must
+   read as scrollable/compact instead of clipping mid-word. Desktop rules
+   above are untouched. */
+@media (max-width: 480px) {
+  /* --- title bar --- */
+  /* win-dots are desktop chrome; tabs need the width */
+  .win-dots {
     display: none;
+  }
+  .titlebar-row {
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+  nav.tabs {
+    gap: 0.15rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    /* right-edge fade so a mid-word clip reads as "more tabs →" */
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.5rem), transparent 100%);
+  }
+  .tab-link {
+    padding: 0.4rem 0.5rem;
+    scroll-snap-align: start;
+  }
+
+  /* --- status bar --- */
+  .statusbar {
+    padding: 0 0.75rem;
+  }
+  /* the "1–6 secciones" hint block goes first; the help button stays */
+  .statusbar .hints .sections {
+    display: none;
+  }
+  .statusbar .hints {
+    flex: none; /* help button must never be squeezed off 360px */
+    gap: 0.5rem;
+  }
+  .statusbar .user {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

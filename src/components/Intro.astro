@@ -281,14 +281,22 @@ const photoPath = `${s.homePath}/hero.jpg`;
     .hero-pane .hero-body {
       padding: 1.25rem;
     }
-    /* stacked: no shared row height, so the photo returns to a fixed ratio */
+    /* stacked: no shared row height, so the photo returns to a fixed ratio.
+       Mobile owner feedback: hero.jpg is 929x1393 (2:3 portrait); the old
+       16/10 band cropped the face to a forehead strip. 2/3 == source ratio,
+       so object-fit cover + object-position top crop nothing on mobile. */
     .photo-pane {
       flex: none;
     }
     .photo-body {
       flex: none;
       min-height: 0;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 2 / 3;
+    }
+    /* 360px audit: the role note must be able to wrap under the icons
+       instead of being clipped by the pane's overflow:hidden */
+    .hero-social {
+      flex-wrap: wrap;
     }
   }
   @media (prefers-reduced-motion: reduce) {

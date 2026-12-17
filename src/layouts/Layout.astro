@@ -149,10 +149,10 @@ const tabs = [
     <!-- tmux-like status bar (wave 2 contract: #status-path, #mode-chip) -->
     <footer class="statusbar" aria-label={s.statusLabel}>
       <span class="mode" id="mode-chip">{s.modeNormal}</span>
-      <span aria-hidden="true">{s.user}</span>
+      <span class="user" aria-hidden="true">{s.user}</span>
       <span class="where" id="status-path">{s.paths.intro}</span>
       <span class="hints">
-        <span><kbd>1</kbd>–<kbd>6</kbd>&nbsp;{s.hintSections}</span>
+        <span class="sections"><kbd>1</kbd>–<kbd>6</kbd>&nbsp;{s.hintSections}</span>
         <span>
           <button type="button" class="hint-btn" id="help-open">
             <kbd>?</kbd>&nbsp;{s.hintHelp}
