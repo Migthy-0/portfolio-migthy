@@ -144,9 +144,6 @@ export const ui = {
       toastErrorMsg: "Algo falló. Inténtalo de nuevo o contáctame por email.",
       toastClose: "Cerrar notificación",
     },
-    footer: {
-      builtWith: "Construido con",
-    },
     cv: {
       available: "Disponible para proyectos",
       backToPortfolio: "Ver el portfolio",
@@ -307,9 +304,6 @@ export const ui = {
       toastErrorTitle: "Failed to send",
       toastErrorMsg: "Something went wrong. Please try again or contact me by email.",
       toastClose: "Close notification",
-    },
-    footer: {
-      builtWith: "Built with",
     },
     cv: {
       available: "Available for projects",

@@ -5,7 +5,7 @@ const t = useTranslations(Astro.currentLocale);
 const s = t.shell;
 const { skills } = useData(Astro.currentLocale);
 
-const BAR_CELLS = 10;
+const BAR_CELLS = 20;
 
 // TOML-table style pane file name, derived from the real category name.
 const slug = (category: string) =>
@@ -45,7 +45,7 @@ const isExplorando = (group: { items: { level: number }[] }) =>
                 {explor && <p class="cat-note">{s.pane.explorandoNote}</p>}
                 <ul class="skill-list">
                   {group.items.map((sk) => {
-                    const filled = Math.floor(sk.level / (100 / BAR_CELLS));
+                    const filled = Math.round(sk.level / (100 / BAR_CELLS));
                     return (
                       <li>
                         <span class="skill-name">{sk.name}</span>
@@ -146,7 +146,8 @@ const isExplorando = (group: { items: { level: number }[] }) =>
   }
 
   .skill-blocks .off {
-    color: var(--color-border);
+    color: var(--color-text-muted);
+    opacity: 0.35;
   }
 
   /* core vs Explorando distinction (artboard 02) */

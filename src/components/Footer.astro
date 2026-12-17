@@ -60,24 +60,7 @@ const year = new Date().getFullYear();
     </div>
 
     <p class="footer-sign">
-      © {year} {personalInfo.name} · {t.footer.builtWith}
-      <a
-        href="https://astro.build"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="footer-stack"
-      >
-        Astro
-      </a>
-      &amp;
-      <a
-        href="https://tailwindcss.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="footer-stack"
-      >
-        Tailwind CSS
-      </a>
+      © {year} {personalInfo.name}
       <span class="exit-code" aria-hidden="true">exit 0</span>
     </p>
   </div>
@@ -149,12 +132,6 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     gap: 0.35rem;
     align-items: baseline;
-  }
-  .footer-stack {
-    color: var(--color-accent-light);
-  }
-  .footer-stack:hover {
-    text-decoration: underline;
   }
   .exit-code {
     margin-left: auto;

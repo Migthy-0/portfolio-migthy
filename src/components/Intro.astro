@@ -307,11 +307,16 @@ const photoPath = `${s.homePath}/hero.jpg`;
   .photo-body {
     flex: 1;
     min-height: 12rem;
+    /* the image is out of flow so its intrinsic height never stretches the
+       row: the photo fills whatever height the session pane sets */
+    position: relative;
     overflow: hidden;
     border-radius: 0 0 var(--radius-card) var(--radius-card);
   }
   /* image fills its body, anchored at the top (spec 1) */
   .photo-body img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
