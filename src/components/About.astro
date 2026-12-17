@@ -17,6 +17,14 @@ const profileRows: Array<{ key: string; value?: string; slot?: "location" | "ema
     { key: "email", slot: "email" },
     { key: "stack", value: "Angular · Astro · TypeScript" },
     { key: lang === "en" ? "learning" : "en_curso", value: "Go · Kotlin · Supabase" },
+    {
+      key: "english",
+      value: lang === "en" ? "B1 reading · A2+ writing (CEFR)" : "B1 lectura · A2+ escritura (CEFR)",
+    },
+    {
+      key: "english_course",
+      value: lang === "en" ? "Saturdays · since Dec 2026" : "Sábados · desde dic 2026",
+    },
     { key: "status", slot: "status" },
   ];
 ---
